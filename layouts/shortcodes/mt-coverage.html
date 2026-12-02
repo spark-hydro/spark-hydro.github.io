@@ -1,0 +1,30 @@
+{{- with .Page.Params.coverage -}}
+<div class="not-prose my-8" data-mt-filterable>
+  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by level of checking">
+    <button type="button" class="mt-chip" data-mt-chip data-key="level" data-value="all" aria-pressed="true">Everything</button>
+    <button type="button" class="mt-chip" data-mt-chip data-key="level" data-value="full" aria-pressed="false"><span class="mt-level mt-level-full" aria-hidden="true"></span>Full checks</button>
+    <button type="button" class="mt-chip" data-mt-chip data-key="level" data-value="partial" aria-pressed="false"><span class="mt-level mt-level-partial" aria-hidden="true"></span>Basic or partial</button>
+    <button type="button" class="mt-chip" data-mt-chip data-key="level" data-value="identified" aria-pressed="false"><span class="mt-level mt-level-identified" aria-hidden="true"></span>Identified only</button>
+  </div>
+
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {{- range . }}
+    <section class="rounded-xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-4" data-mt-group>
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-text-tertiary dark:text-text-tertiary">{{ .group }}</h3>
+      <ul class="mt-3 space-y-2">
+        {{- range .items }}
+        <li class="flex items-start gap-3 rounded-lg border border-border-primary dark:border-border-primary bg-bg dark:bg-bg px-3 py-2" data-mt-item data-level="{{ .level }}">
+          <span class="mt-level mt-level-{{ .level }} mt-1.5 shrink-0" aria-hidden="true"></span>
+          <span class="min-w-0">
+            <span class="block text-sm font-semibold text-text-primary dark:text-text-primary">{{ .name }}</span>
+            <span class="block text-xs text-text-secondary dark:text-text-secondary">{{ .note }}</span>
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+  <p class="mt-4 text-sm text-text-secondary dark:text-text-secondary">It also reads versions: SWAT+ revisions 60, 61 and 62 and the older pre-Editor files, folders that mix revisions, the gwflow grid (structured or unstructured), the SWAT2012 revision, the MODFLOW 6 version and the APEX build.</p>
+</div>
+{{- end -}}

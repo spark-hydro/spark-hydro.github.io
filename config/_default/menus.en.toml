@@ -9,15 +9,20 @@ url = "/research/"
 weight = 3
 
 [[main]]
+name = "Modeling Tools"
+url = "/modeling-tools/"
+weight = 7
+
+[[main]]
 name = "Team"
 url = "/team/"
-weight = 4
+weight = 5
 
 
 [[main]]
 name = "Teaching"
 identifier = "teaching"
-weight = 5
+weight = 6
 
 
 # [[main]]

@@ -1,0 +1,86 @@
+{{- $modes := .Page.Params.coupling_modes -}}
+{{- if $modes -}}
+<div class="not-prose mt-stepper my-8 overflow-hidden rounded-2xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary" data-mt-stepper>
+  <div class="flex flex-wrap gap-2 border-b border-border-primary dark:border-border-primary p-4" role="tablist" aria-label="Coupling mode">
+    {{- range $i, $m := $modes }}
+    <button type="button" role="tab" class="mt-tab" id="mt-tab-{{ $m.id }}" data-mt-mode="{{ $m.id }}"
+            aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" aria-controls="mt-panel">
+      {{ $m.label }}<span class="mt-tab-badge">{{ $m.badge }}</span>
+    </button>
+    {{- end }}
+  </div>
+
+  <div id="mt-panel" role="tabpanel" class="grid gap-6 p-5 md:p-6">
+    <figure class="m-0 mx-auto w-full max-w-2xl rounded-xl border border-border-primary dark:border-border-primary bg-bg dark:bg-bg p-3">
+      <svg class="mt-diagram w-full h-auto" viewBox="0 0 520 250" data-actor="none" data-flow="none" data-loop="0"
+           role="img" aria-label="Diagram: SWAT+ on the left sends recharge and channel stage to MODFLOW 6 on the right, which sends heads and exchange back.">
+        <defs>
+          <marker id="mt-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+          </marker>
+        </defs>
+
+        <g class="mt-node mt-node-swat">
+          <rect x="8" y="52" width="186" height="150" rx="16"/>
+          <text class="mt-t-title" x="101" y="110" text-anchor="middle">SWAT+</text>
+          <text class="mt-t-sub" x="101" y="133" text-anchor="middle">Watershed</text>
+          <text class="mt-t-sub" x="101" y="151" text-anchor="middle">and channels</text>
+        </g>
+        <g class="mt-node mt-node-mf6">
+          <rect x="326" y="52" width="186" height="150" rx="16"/>
+          <text class="mt-t-title" x="419" y="110" text-anchor="middle">MODFLOW 6</text>
+          <text class="mt-t-sub" x="419" y="133" text-anchor="middle">Groundwater</text>
+          <text class="mt-t-sub" x="419" y="151" text-anchor="middle">via modflowapi</text>
+        </g>
+
+        <g class="mt-arrow mt-arrow-fwd">
+          <path d="M200 100 H320" marker-end="url(#mt-head)"/>
+          <text x="260" y="88" text-anchor="middle">recharge + stage</text>
+        </g>
+        <g class="mt-arrow mt-arrow-back">
+          <path d="M320 168 H200" marker-end="url(#mt-head)"/>
+          <text x="260" y="190" text-anchor="middle">heads + exchange</text>
+        </g>
+        <g class="mt-arrow mt-arrow-loop">
+          <path d="M48 48 C 48 26, 154 26, 154 48" marker-end="url(#mt-head)"/>
+          <text x="101" y="16" text-anchor="middle">restore state, rerun</text>
+        </g>
+
+        <g class="mt-day">
+          <rect x="214" y="124" width="92" height="30" rx="15"/>
+          <text x="260" y="144" text-anchor="middle" data-mt-day>Day t</text>
+        </g>
+        <text class="mt-t-foot" x="260" y="238" text-anchor="middle" data-mt-caption>Press play, or pick a step.</text>
+      </svg>
+    </figure>
+
+    <div class="min-w-0">
+      {{- range $i, $m := $modes }}
+      <div data-mt-mode-panel="{{ $m.id }}" class="{{ if ne $i 0 }}mt-hidden{{ end }}">
+        <p class="text-sm leading-relaxed text-text-secondary dark:text-text-secondary">{{ $m.summary }}</p>
+        <ol class="mt-4 grid gap-2 md:grid-cols-2">
+          {{- range $j, $s := $m.steps }}
+          <li data-mt-step data-actor="{{ $s.actor }}" data-flow="{{ $s.flow }}" data-loop="{{ if $s.loop }}1{{ else }}0{{ end }}" data-day="{{ $s.day }}">
+            <button type="button" class="mt-step-btn" aria-current="false">
+              <span class="mt-step-num" aria-hidden="true">{{ add $j 1 }}</span>
+              <span class="min-w-0 text-left">
+                <span class="block text-base font-semibold leading-snug text-text-primary dark:text-text-primary" data-mt-step-title>{{ $s.title }}</span>
+                <span class="mt-step-text mt-0.5 block text-sm leading-snug text-text-secondary dark:text-text-secondary">{{ $s.text }}</span>
+              </span>
+            </button>
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+      {{- end }}
+
+      <div class="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Step controls">
+        <button type="button" class="mt-chip" data-mt-prev aria-label="Previous step"><i class="fas fa-backward-step" aria-hidden="true"></i></button>
+        <button type="button" class="mt-chip" data-mt-play aria-pressed="false"><i class="fas fa-play" aria-hidden="true"></i><span data-mt-play-label>Play</span></button>
+        <button type="button" class="mt-chip" data-mt-next aria-label="Next step"><i class="fas fa-forward-step" aria-hidden="true"></i></button>
+        <span class="ml-1 text-xs text-text-tertiary dark:text-text-tertiary" data-mt-progress aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</div>
+{{- end -}}
