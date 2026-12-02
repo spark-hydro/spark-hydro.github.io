@@ -1,0 +1,105 @@
+{{ define "main" }}
+{{ $css := resources.Get "css/modeling-tools.css" | minify }}
+{{ $js := resources.Get "js/modeling-tools.js" | minify }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<div data-mt-root>
+  <!-- Header -->
+  <header class="mt-hero relative overflow-hidden border-b border-border-primary dark:border-border-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 relative z-10">
+      <a href="{{ .Parent.RelPermalink }}" class="mt-more inline-flex items-center gap-2 text-sm font-semibold">
+        <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> All modeling tools
+      </a>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        {{ partial "mt-status.html" .Params.status }}
+        <span class="text-xs font-semibold uppercase tracking-wider text-text-tertiary dark:text-text-tertiary">{{ .Params.category }}</span>
+      </div>
+      {{ if and .Params.logo (os.FileExists (printf "static%s" .Params.logo)) }}
+      <span class="mt-logo mt-logo-lg mt-4"><img src="{{ .Params.logo }}" alt="{{ .Title }}"></span>
+      <h1 class="sr-only">{{ .Title }}</h1>
+      {{ else }}
+      <h1 class="mt-3 text-4xl sm:text-5xl font-bold font-heading text-text-primary dark:text-text-primary">{{ .Title }}</h1>
+      {{ end }}
+      <p class="mt-3 max-w-3xl text-xl leading-relaxed text-text-secondary dark:text-text-secondary">{{ .Params.tagline }}</p>
+
+      {{ with .Params.links }}
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        {{ range . }}
+          {{ if .url }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold {{ if .primary }}mt-btn{{ else }}mt-btn-ghost{{ end }}">
+            {{ .label }} <i class="{{ if hasPrefix .icon "fa-github" }}fab{{ else }}fas{{ end }} {{ .icon }} text-xs" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          {{ else }}
+          <span class="mt-btn-ghost inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold opacity-80 cursor-default">
+            <i class="fab {{ .icon }} text-sm" aria-hidden="true"></i> {{ .label }}{{ with .note }}<span class="font-normal text-text-tertiary dark:text-text-tertiary">· {{ . }}</span>{{ end }}
+          </span>
+          {{ end }}
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <!-- Sidebar (first on small screens, right on large) -->
+    <aside class="lg:order-last">
+      <div class="lg:sticky lg:top-24 space-y-6">
+        {{ with .Params.facts }}
+        <section class="rounded-2xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-5" aria-labelledby="mt-glance">
+          <h2 id="mt-glance" class="text-sm font-semibold uppercase tracking-wider text-text-tertiary dark:text-text-tertiary">At a glance</h2>
+          <dl class="mt-facts mt-3 grid text-sm sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1">
+            {{ range . }}
+            <div class="py-2.5">
+              <dt class="text-xs text-text-tertiary dark:text-text-tertiary">{{ .label }}</dt>
+              <dd class="mt-0.5 text-text-primary dark:text-text-primary">{{ .value }}</dd>
+            </div>
+            {{ end }}
+          </dl>
+        </section>
+        {{ end }}
+
+        {{ if gt (len .TableOfContents) 80 }}
+        <nav class="hidden lg:block rounded-2xl border border-border-primary dark:border-border-primary p-5 mt-toc" aria-label="On this page">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-text-tertiary dark:text-text-tertiary">On this page</h2>
+          <div class="mt-3 text-sm">{{ .TableOfContents }}</div>
+        </nav>
+        {{ end }}
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <div class="min-w-0">
+      <div class="prose prose-lg max-w-none dark:prose-invert prose-gray markdown-content mt-prose">
+        {{ .Content }}
+      </div>
+
+      {{ with .Params.tags }}
+      <ul class="mt-10 flex flex-wrap gap-2" aria-label="Topics">
+        {{ range . }}<li class="rounded-md border border-border-primary dark:border-border-primary px-2.5 py-1 text-xs text-text-secondary dark:text-text-secondary">{{ . }}</li>{{ end }}
+      </ul>
+      {{ end }}
+
+      {{ $others := where .Parent.Pages "Title" "ne" .Title }}
+      {{ if $others }}
+      <section class="mt-12 border-t border-border-primary dark:border-border-primary pt-8" aria-labelledby="mt-other">
+        <h2 id="mt-other" class="text-xl font-bold font-heading text-text-primary dark:text-text-primary">More modeling tools</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {{ range $others.ByWeight }}
+          <a href="{{ .RelPermalink }}" class="mt-card group flex items-start gap-4 rounded-xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-4">
+            <span class="mt-icon-tile mt-icon-tile-sm" aria-hidden="true"><i class="fas {{ .Params.icon }}"></i></span>
+            <span class="min-w-0">
+              <span class="flex flex-wrap items-center gap-2"><span class="font-semibold text-text-primary dark:text-text-primary">{{ .Title }}</span>{{ partial "mt-status.html" .Params.status }}</span>
+              <span class="mt-1 block text-sm text-text-secondary dark:text-text-secondary">{{ .Params.tagline }}</span>
+            </span>
+          </a>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

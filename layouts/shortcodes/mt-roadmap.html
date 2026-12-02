@@ -1,0 +1,20 @@
+{{- with .Page.Params.roadmap -}}
+<ol class="not-prose my-8 space-y-0">
+  {{- range $i, $m := . }}
+  <li class="mt-road mt-road-{{ $m.state }} relative flex gap-4 pb-6 last:pb-0">
+    <span class="mt-road-node relative z-10 mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold" aria-hidden="true">
+      {{- if eq $m.state "done" }}<i class="fas fa-check"></i>{{ else }}{{ add $i 1 }}{{ end -}}
+    </span>
+    <div class="min-w-0">
+      <p class="flex flex-wrap items-center gap-2 font-semibold text-text-primary dark:text-text-primary">
+        {{ $m.title }}
+        <span class="mt-road-label rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
+          {{- if eq $m.state "done" }}Done{{ else if eq $m.state "active" }}In progress{{ else }}Planned{{ end -}}
+        </span>
+      </p>
+      <p class="mt-1 text-sm leading-relaxed text-text-secondary dark:text-text-secondary">{{ $m.text }}</p>
+    </div>
+  </li>
+  {{- end }}
+</ol>
+{{- end -}}

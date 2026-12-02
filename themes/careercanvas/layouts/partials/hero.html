@@ -114,6 +114,87 @@ document.addEventListener('DOMContentLoaded', function () {
       },
       retina_detect: true
     });
+
+    // Touch support. particles.js only listens to mouse events, so on a phone
+    // nothing would connect. Here touches drive the same "grab" interaction the
+    // mouse uses: nodes near the finger link to it, a soft ring marks the tap,
+    // and the links retract smoothly after the finger lifts.
+    (function enableTouchGrab() {
+      var hero = document.getElementById('home');
+      var inst = window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS;
+      if (!hero || !inst) return;
+      if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
+
+      var canvas = inst.canvas.el;
+      var grab = inst.interactivity.modes.grab;
+      var scale = inst.tmp.retina ? inst.canvas.pxratio : 1;  // particles.js works in canvas pixels
+      var baseDistance = grab.distance;   // distance used by the mouse (already scaled)
+      var TOUCH_DISTANCE = 190 * scale;   // a fingertip is less precise than a cursor
+      var HOLD_MS = 350;                  // links stay briefly after lifting
+      var RETRACT_MS = 800;               // then shrink and fade out
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var holdTimer = null;
+      var retractFrame = null;
+
+      function cancelFade() {
+        clearTimeout(holdTimer);
+        cancelAnimationFrame(retractFrame);
+      }
+
+      function moveTo(touch) {
+        var box = canvas.getBoundingClientRect();
+        inst.interactivity.mouse.pos_x = (touch.clientX - box.left) * scale;
+        inst.interactivity.mouse.pos_y = (touch.clientY - box.top) * scale;
+        inst.interactivity.status = 'mousemove';
+      }
+
+      function ripple(touch) {
+        if (reduceMotion || !hero.animate) return;
+        var box = hero.getBoundingClientRect();
+        var ring = document.createElement('span');
+        ring.style.cssText =
+          'position:absolute;pointer-events:none;z-index:20;width:24px;height:24px;' +
+          'margin:-12px 0 0 -12px;border-radius:50%;border:1.5px solid #8a8a8a;' +
+          'left:' + (touch.clientX - box.left) + 'px;top:' + (touch.clientY - box.top) + 'px;';
+        hero.appendChild(ring);
+        ring.animate(
+          [{ transform: 'scale(0.4)', opacity: 0.7 }, { transform: 'scale(5)', opacity: 0 }],
+          { duration: 700, easing: 'ease-out' }
+        ).onfinish = function () { ring.remove(); };
+      }
+
+      function release() {
+        cancelFade();
+        holdTimer = setTimeout(function () {
+          var start = performance.now();
+          (function step(now) {
+            var t = Math.min(1, (now - start) / RETRACT_MS);
+            grab.distance = TOUCH_DISTANCE * (1 - t);
+            if (t < 1) {
+              retractFrame = requestAnimationFrame(step);
+            } else {
+              inst.interactivity.status = 'mouseleave';
+              inst.interactivity.mouse.pos_x = null;
+              inst.interactivity.mouse.pos_y = null;
+              grab.distance = baseDistance;
+            }
+          })(start);
+        }, HOLD_MS);
+      }
+
+      // Passive listeners: the page keeps scrolling normally while links follow the finger.
+      hero.addEventListener('touchstart', function (e) {
+        cancelFade();
+        grab.distance = TOUCH_DISTANCE;
+        moveTo(e.touches[0]);
+        ripple(e.touches[0]);
+      }, { passive: true });
+      hero.addEventListener('touchmove', function (e) {
+        moveTo(e.touches[0]);
+      }, { passive: true });
+      hero.addEventListener('touchend', release, { passive: true });
+      hero.addEventListener('touchcancel', release, { passive: true });
+    })();
   }
 });
 </script>

@@ -29,5 +29,19 @@ Used PEST++ (PESTPP-MOU and PESTPP-SWP) to evaluate trade-offs among streamflow 
 - **Real-World Management Applications**:
 Tested the framework using actual discharge permit scenarios, with ongoing expansion to land-application reuse strategies.
 
+## Interactive Dashboard
+Explore the project's model outputs, monitoring stations and model performance in the TxPWC Dashboard, an interactive platform for the Texas Produced Water Consortium.
+
+<p>
+  <a href="https://txpwc-dashboard.streamlit.app/" target="_blank" rel="noopener noreferrer"
+     style="background: color-mix(in srgb, var(--color-second) 85%, black);"
+     class="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-semibold !text-white no-underline hover:opacity-90">
+    <i class="fas fa-chart-line" aria-hidden="true"></i>
+    Open the TxPWC Dashboard
+    <i class="fas fa-up-right-from-square text-xs" aria-hidden="true"></i>
+    <span class="sr-only">(opens in a new tab)</span>
+  </a>
+</p>
+
 
 
