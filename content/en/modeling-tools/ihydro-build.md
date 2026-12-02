@@ -1,7 +1,7 @@
 ---
 title: "iHydro Build"
 description: "A planned tool from the iHydro M&D Lab for building hydrologic models. In development; not yet published."
-weight: 7
+weight: 8
 draft: false
 
 status: "development"
