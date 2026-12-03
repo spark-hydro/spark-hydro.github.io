@@ -6,6 +6,7 @@ draft: false
 
 status: "development"
 category: "Coupled models"
+group: "modeling"
 icon: "fa-code-branch"
 tagline: "SWAT+ and MODFLOW 6, exchanging water every day."
 tags: ["SWAT+", "MODFLOW 6", "modflowapi", "Python", "Fortran", "surface–groundwater"]

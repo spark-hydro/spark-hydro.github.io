@@ -6,6 +6,7 @@ draft: false
 
 status: "released"
 category: "Coupled models"
+group: "software"
 icon: "fa-seedling"
 logo: "/images/tools/apexmod.png"
 tagline: "Link APEX and MODFLOW, run the coupled model and see the results, all inside QGIS."

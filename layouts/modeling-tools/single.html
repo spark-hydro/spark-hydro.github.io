@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{ $css := resources.Get "css/modeling-tools.css" | minify }}
-{{ $js := resources.Get "js/modeling-tools.js" | minify }}
+{{ $css := resources.Get "css/modeling-tools.css" | minify | fingerprint }}
+{{ $js := resources.Get "js/modeling-tools.js" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 
 <div data-mt-root>

@@ -47,6 +47,50 @@
     });
   });
 
+  /* ---------- Tool families (tabs that open their tools below, on the same page) ---------- */
+  $$('[data-mt-families]').forEach(function (root) {
+    var tabs = $$('[data-mt-family]', root);
+    var panels = $$('[data-mt-family-panel]', root);
+
+    function select(key, fromUser) {
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute('data-mt-family') === key;
+        tab.setAttribute('aria-expanded', on ? 'true' : 'false');
+        var label = $('[data-mt-family-label]', tab);
+        if (label) label.textContent = on ? 'Showing below' : 'Show the tools';
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle('mt-hidden', panel.getAttribute('data-mt-family-panel') !== key);
+      });
+      if (fromUser && window.history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + key); } catch (e) { /* ignore */ }
+      }
+    }
+
+    // On a phone the cards are stacked, so keep the clicked card and its tools in view.
+    function reveal(tab) {
+      if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
+      if (tab.scrollIntoView) tab.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        select(tab.getAttribute('data-mt-family'), true);
+        reveal(tab);
+      });
+    });
+
+    // A link such as /modeling-tools/#software opens that family.
+    function fromHash() {
+      var wanted = (window.location.hash || '').replace('#', '');
+      if (wanted && tabs.some(function (tab) { return tab.getAttribute('data-mt-family') === wanted; })) {
+        select(wanted, false);
+      }
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  });
+
   /* ---------- Counters ---------- */
   var counters = $$('[data-count]');
   function runCounter(el) {

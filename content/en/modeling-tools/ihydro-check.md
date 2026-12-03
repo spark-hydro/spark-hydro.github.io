@@ -6,6 +6,7 @@ draft: false
 
 status: "online"
 category: "Diagnostics"
+group: "data-driven"
 icon: "fa-clipboard-check"
 logo: "/images/tools/ihydro-check.jpeg"
 tagline: "Check your model files, or paste an error, before you run."
