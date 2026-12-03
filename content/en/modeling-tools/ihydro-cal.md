@@ -74,7 +74,7 @@ All changes set to zero reproduce the base model, which gives every calibration 
 
 ## Where it fits
 
-Calibration is the last step of the workflow described on the [Modeling Tools overview](../): after the model is built and checked, iHydro Cal sets up the parameters and PEST++ searches for the best values and measures their uncertainty.
+Calibration is the last step: after the model is built and checked, iHydro Cal sets up the parameters and PEST++ searches for the best values and measures their uncertainty.
 
 {{< mt-callout type="info" title="Still in development" >}}
 iHydro Cal is an early version (0.0.0b3). It is not yet published as an installable package, and its source code is not public yet. Details such as supported models and how to install it may change as the tool takes shape.

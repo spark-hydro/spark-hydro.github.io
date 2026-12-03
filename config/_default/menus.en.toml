@@ -9,7 +9,7 @@ url = "/research/"
 weight = 3
 
 [[main]]
-name = "Modeling Tools"
+name = "Tools"
 url = "/modeling-tools/"
 weight = 7
 

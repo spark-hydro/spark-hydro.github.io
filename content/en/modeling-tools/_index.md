@@ -1,5 +1,5 @@
 ---
-title: "Modeling Tools"
+title: "Tools"
 description: "Open tools and diagnostics from the iHydro M&D Lab for integrated surface water–groundwater modeling."
 weight: 52
 draft: false
