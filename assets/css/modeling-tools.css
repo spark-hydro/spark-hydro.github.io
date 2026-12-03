@@ -166,7 +166,7 @@
   background: transparent; cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
 }
 .mt-tab:hover { border-color: var(--color-second); }
-.mt-tab[aria-selected="true"] {
+.mt-tab[aria-expanded="true"] {
   border-color: var(--color-second);
   background: color-mix(in srgb, var(--color-second) 12%, transparent);
 }
@@ -261,14 +261,20 @@
 }
 .mt-family:hover { border-color: var(--color-second); transform: translateY(-2px); }
 .mt-family:focus-visible { outline: 2px solid var(--color-second); outline-offset: 3px; }
-.mt-family[aria-selected="true"] {
+.mt-family { scroll-margin-top: 5.5rem; }
+/* Phone: each card is followed by its own tools. Wide screen: the three cards sit in a row and the opened tools go below them. */
+@media (min-width: 768px) {
+  .mt-family { order: 1; }
+  .mt-family-panel { order: 2; grid-column: 1 / -1; margin-top: 0.5rem; }
+}
+.mt-family[aria-expanded="true"] {
   border-color: var(--color-second);
   box-shadow: 0 0 0 1px var(--color-second), 0 12px 30px -14px var(--color-shadow-dark);
   background:
     radial-gradient(20rem 9rem at 100% 0%, color-mix(in srgb, var(--color-second) 14%, transparent), transparent 70%),
     var(--color-bg-secondary);
 }
-.dark .mt-family[aria-selected="true"] {
+.dark .mt-family[aria-expanded="true"] {
   background:
     radial-gradient(20rem 9rem at 100% 0%, color-mix(in srgb, var(--color-second) 18%, transparent), transparent 70%),
     var(--color-bg-tertiary);
@@ -276,7 +282,7 @@
 .mt-family .mt-family-more { color: color-mix(in srgb, var(--color-second) 78%, black); }
 .dark .mt-family .mt-family-more { color: color-mix(in srgb, var(--color-second) 70%, white); }
 .mt-family-chevron { transition: transform 0.25s ease; }
-.mt-family[aria-selected="true"] .mt-family-chevron { transform: rotate(180deg); }
+.mt-family[aria-expanded="true"] .mt-family-chevron { transform: rotate(180deg); }
 .mt-family-panel { animation: mt-panel-in 0.28s ease; }
 @keyframes mt-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {

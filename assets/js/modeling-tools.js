@@ -55,8 +55,7 @@
     function select(key, fromUser) {
       tabs.forEach(function (tab) {
         var on = tab.getAttribute('data-mt-family') === key;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
-        tab.setAttribute('tabindex', on ? '0' : '-1');
+        tab.setAttribute('aria-expanded', on ? 'true' : 'false');
         var label = $('[data-mt-family-label]', tab);
         if (label) label.textContent = on ? 'Showing below' : 'Show the tools';
       });
@@ -68,26 +67,16 @@
       }
     }
 
-    // On a phone the three cards are stacked, so bring the opened tools into view.
-    function reveal(key) {
+    // On a phone the cards are stacked, so keep the clicked card and its tools in view.
+    function reveal(tab) {
       if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
-      var panel = panels.filter(function (p) { return p.getAttribute('data-mt-family-panel') === key; })[0];
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      if (tab.scrollIntoView) tab.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }
 
-    tabs.forEach(function (tab, i) {
+    tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        var key = tab.getAttribute('data-mt-family');
-        select(key, true);
-        reveal(key);
-      });
-      tab.addEventListener('keydown', function (event) {
-        var move = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-        if (!move) return;
-        var target = tabs[(i + move + tabs.length) % tabs.length];
-        target.focus();
-        select(target.getAttribute('data-mt-family'), true);
-        event.preventDefault();
+        select(tab.getAttribute('data-mt-family'), true);
+        reveal(tab);
       });
     });
 
