@@ -6,9 +6,6 @@
 {{ $tools := .Pages.ByWeight }}
 {{ $online := len (where $tools "Params.status" "online") }}
 {{ $dev := len (where $tools "Params.status" "development") }}
-{{ $cats := slice }}
-{{ range $tools }}{{ with .Params.category }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
-{{ $cats = uniq $cats }}
 
 <div data-mt-root>
   <!-- Hero -->
@@ -67,33 +64,41 @@
   </section>
   {{ end }}
 
-  <!-- Tools -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14" aria-labelledby="mt-tools-title" data-mt-filterable>
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-      <div>
-        <h2 id="mt-tools-title" class="text-2xl font-bold font-heading text-text-primary dark:text-text-primary">Our tools</h2>
-        <p class="mt-1 text-text-secondary dark:text-text-secondary">Open a tool for the full story: how it works, what it covers and where it stands.</p>
-      </div>
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6" role="group" aria-label="Filter tools">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" class="mt-chip" data-mt-chip data-key="category" data-value="all" aria-pressed="true">All</button>
-          {{ range $cats }}
-          <button type="button" class="mt-chip" data-mt-chip data-key="category" data-value="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>
-          {{ end }}
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" class="mt-chip" data-mt-chip data-key="status" data-value="all" aria-pressed="true">Any status</button>
-          <button type="button" class="mt-chip" data-mt-chip data-key="status" data-value="online" aria-pressed="false">Online</button>
-          <button type="button" class="mt-chip" data-mt-chip data-key="status" data-value="released" aria-pressed="false">Released</button>
-          <button type="button" class="mt-chip" data-mt-chip data-key="status" data-value="development" aria-pressed="false">In development</button>
-        </div>
-      </div>
+  <!-- Tools: three families, always visible; the chosen one opens below on the same page -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14" aria-labelledby="mt-tools-title" data-mt-families>
+    <h2 id="mt-tools-title" class="text-2xl font-bold font-heading text-text-primary dark:text-text-primary">Our tools</h2>
+    <p class="mt-1 text-text-secondary dark:text-text-secondary">Choose a family to see its tools. Open a tool for the full story: how it works, what it covers and where it stands.</p>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-3" role="tablist" aria-label="Tool families">
+      {{ range $i, $g := .Params.groups }}
+      {{ $members := where $tools "Params.group" $g.key }}
+      <button type="button" role="tab" id="mt-tab-{{ $g.key }}" aria-controls="mt-panel-{{ $g.key }}"
+              aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}"
+              data-mt-family="{{ $g.key }}"
+              class="mt-family text-left rounded-2xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-5">
+        <span class="flex items-center justify-between gap-3">
+          <span class="mt-icon-tile" aria-hidden="true"><i class="fas {{ $g.icon }}"></i></span>
+          <span class="mt-family-count text-xs font-semibold uppercase tracking-wider text-text-tertiary dark:text-text-tertiary">{{ len $members }} tools</span>
+        </span>
+        <span class="mt-3 block text-xl font-bold font-heading text-text-primary dark:text-text-primary">{{ $g.title }}</span>
+        <span class="mt-1 block text-sm leading-relaxed text-text-secondary dark:text-text-secondary">{{ $g.text }}</span>
+        <span class="mt-3 flex flex-wrap gap-1.5">
+          {{ range $members }}<span class="rounded-md border border-border-primary dark:border-border-primary px-2 py-0.5 text-xs text-text-secondary dark:text-text-secondary">{{ .Title }}</span>{{ end }}
+        </span>
+        <span class="mt-family-more mt-3 inline-flex items-center gap-2 text-sm font-semibold">
+          <span data-mt-family-label>{{ if eq $i 0 }}Showing below{{ else }}Show the tools{{ end }}</span>
+          <i class="fas fa-chevron-down text-xs mt-family-chevron" aria-hidden="true"></i>
+        </span>
+      </button>
+      {{ end }}
     </div>
 
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      {{ range $tools }}
-      <article class="mt-card group relative flex flex-col gap-4 rounded-2xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-6"
-               data-mt-item data-category="{{ .Params.category | urlize }}" data-status="{{ .Params.status }}">
+    {{ range $i, $g := .Params.groups }}
+    {{ $members := where $tools "Params.group" $g.key }}
+    <div role="tabpanel" id="mt-panel-{{ $g.key }}" aria-labelledby="mt-tab-{{ $g.key }}" data-mt-family-panel="{{ $g.key }}"
+         class="mt-family-panel mt-6 grid gap-6 md:grid-cols-2{{ if ne $i 0 }} mt-hidden{{ end }}">
+      {{ range $members }}
+      <article class="mt-card group relative flex flex-col gap-4 rounded-2xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-6">
         <div class="flex items-start justify-between gap-4">
           {{ if and .Params.logo (os.FileExists (printf "static%s" .Params.logo)) }}
           <span class="mt-logo"><img src="{{ .Params.logo }}" alt="" loading="lazy"></span>
@@ -141,7 +146,7 @@
       </article>
       {{ end }}
     </div>
-    <p class="hidden mt-8 text-center text-text-secondary dark:text-text-secondary" data-mt-empty>No tools match these filters.</p>
+    {{ end }}
   </section>
 
   <!-- Foundations -->

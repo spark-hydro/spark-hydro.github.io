@@ -253,3 +253,34 @@
 
 /* Long URLs (DOIs in citations) must wrap instead of widening the page on phones */
 .mt-prose a { overflow-wrap: anywhere; }
+
+/* ---------- Tool families (three cards that open their tools below) ---------- */
+.mt-family {
+  display: block; width: 100%; cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.mt-family:hover { border-color: var(--color-second); transform: translateY(-2px); }
+.mt-family:focus-visible { outline: 2px solid var(--color-second); outline-offset: 3px; }
+.mt-family[aria-selected="true"] {
+  border-color: var(--color-second);
+  box-shadow: 0 0 0 1px var(--color-second), 0 12px 30px -14px var(--color-shadow-dark);
+  background:
+    radial-gradient(20rem 9rem at 100% 0%, color-mix(in srgb, var(--color-second) 14%, transparent), transparent 70%),
+    var(--color-bg-secondary);
+}
+.dark .mt-family[aria-selected="true"] {
+  background:
+    radial-gradient(20rem 9rem at 100% 0%, color-mix(in srgb, var(--color-second) 18%, transparent), transparent 70%),
+    var(--color-bg-tertiary);
+}
+.mt-family .mt-family-more { color: color-mix(in srgb, var(--color-second) 78%, black); }
+.dark .mt-family .mt-family-more { color: color-mix(in srgb, var(--color-second) 70%, white); }
+.mt-family-chevron { transition: transform 0.25s ease; }
+.mt-family[aria-selected="true"] .mt-family-chevron { transform: rotate(180deg); }
+.mt-family-panel { animation: mt-panel-in 0.28s ease; }
+@keyframes mt-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mt-family, .mt-family-chevron { transition: none; }
+  .mt-family:hover { transform: none; }
+  .mt-family-panel { animation: none; }
+}

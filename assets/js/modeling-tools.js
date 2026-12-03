@@ -47,6 +47,61 @@
     });
   });
 
+  /* ---------- Tool families (tabs that open their tools below, on the same page) ---------- */
+  $$('[data-mt-families]').forEach(function (root) {
+    var tabs = $$('[data-mt-family]', root);
+    var panels = $$('[data-mt-family-panel]', root);
+
+    function select(key, fromUser) {
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute('data-mt-family') === key;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute('tabindex', on ? '0' : '-1');
+        var label = $('[data-mt-family-label]', tab);
+        if (label) label.textContent = on ? 'Showing below' : 'Show the tools';
+      });
+      panels.forEach(function (panel) {
+        panel.classList.toggle('mt-hidden', panel.getAttribute('data-mt-family-panel') !== key);
+      });
+      if (fromUser && window.history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + key); } catch (e) { /* ignore */ }
+      }
+    }
+
+    // On a phone the three cards are stacked, so bring the opened tools into view.
+    function reveal(key) {
+      if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
+      var panel = panels.filter(function (p) { return p.getAttribute('data-mt-family-panel') === key; })[0];
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-mt-family');
+        select(key, true);
+        reveal(key);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var move = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!move) return;
+        var target = tabs[(i + move + tabs.length) % tabs.length];
+        target.focus();
+        select(target.getAttribute('data-mt-family'), true);
+        event.preventDefault();
+      });
+    });
+
+    // A link such as /modeling-tools/#software opens that family.
+    function fromHash() {
+      var wanted = (window.location.hash || '').replace('#', '');
+      if (wanted && tabs.some(function (tab) { return tab.getAttribute('data-mt-family') === wanted; })) {
+        select(wanted, false);
+      }
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  });
+
   /* ---------- Counters ---------- */
   var counters = $$('[data-count]');
   function runCounter(el) {

@@ -6,6 +6,7 @@ draft: false
 
 status: "released"
 category: "Process models"
+group: "modeling"
 icon: "fa-flask"
 tagline: "Membrane diffusion in 3D: solute leaks from a mixed source through a membrane, with holes if you want them, into a porous medium."
 tags: ["Diffusion", "Finite volume", "Membrane", "Solute transport", "Fortran", "Docker"]

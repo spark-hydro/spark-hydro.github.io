@@ -6,6 +6,7 @@ draft: false
 
 status: "released"
 category: "Coupled models"
+group: "software"
 icon: "fa-map-location-dot"
 logo: "/images/tools/qswatmod.png"
 tagline: "Link SWAT and MODFLOW, run the coupled model and see the results, all inside QGIS."

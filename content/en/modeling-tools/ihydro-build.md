@@ -6,6 +6,7 @@ draft: false
 
 status: "development"
 category: "Model building"
+group: "data-driven"
 icon: "fa-hammer"
 logo: "/images/tools/ihydro-build.jpeg"
 tagline: "Go from raw data to a running SWAT+ model with a recorded, repeatable procedure, and see what each building choice changed."
