@@ -6,7 +6,7 @@ draft: false
 
 status: "online"
 category: "Dashboards"
-group: "software"
+group: "web"
 icon: "fa-chart-line"
 tagline: "Explore the model outputs, monitoring stations and model performance of the Texas Produced Water Consortium project."
 tags: ["Dashboard", "Streamlit", "SWAT+ gwflow", "Monitoring data", "Produced water"]

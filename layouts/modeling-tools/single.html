@@ -7,8 +7,8 @@
   <!-- Header -->
   <header class="mt-hero relative overflow-hidden border-b border-border-primary dark:border-border-primary">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 relative z-10">
-      <a href="{{ .Parent.RelPermalink }}" class="mt-more inline-flex items-center gap-2 text-sm font-semibold">
-        <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> All modeling tools
+      <a href="{{ .Parent.RelPermalink }}{{ with .Params.group }}#{{ . }}{{ end }}" class="mt-more inline-flex items-center gap-2 text-sm font-semibold">
+        <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> All tools
       </a>
       <div class="mt-5 flex flex-wrap items-center gap-3">
         {{ partial "mt-status.html" .Params.status }}
@@ -83,7 +83,7 @@
       {{ $others := where .Parent.Pages "Title" "ne" .Title }}
       {{ if $others }}
       <section class="mt-12 border-t border-border-primary dark:border-border-primary pt-8" aria-labelledby="mt-other">
-        <h2 id="mt-other" class="text-xl font-bold font-heading text-text-primary dark:text-text-primary">More modeling tools</h2>
+        <h2 id="mt-other" class="text-xl font-bold font-heading text-text-primary dark:text-text-primary">More tools</h2>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
           {{ range $others.ByWeight }}
           <a href="{{ .RelPermalink }}" class="mt-card group flex items-start gap-4 rounded-xl border border-border-primary dark:border-border-primary bg-bg-secondary dark:bg-bg-tertiary p-4">

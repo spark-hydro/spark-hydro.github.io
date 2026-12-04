@@ -7,7 +7,7 @@ draft: false
 kicker: "Open tools · Integrated hydrologic modeling"
 lead: "We build the software that sits around our models: interfaces and coupling codes that let surface water and groundwater talk to each other, and diagnostics that catch problems before a long run is wasted. This page tracks what is released, what is still in development, and how the pieces fit together."
 
-# The three families shown on the page. Each tool picks one with `group:` in its own front matter.
+# The four families shown on the page. Each tool picks one with `group:` in its own front matter.
 groups:
   - key: "modeling"
     title: "Modeling"
@@ -16,11 +16,15 @@ groups:
   - key: "data-driven"
     title: "Data-driven"
     icon: "fa-chart-line"
-    text: "Tools that work from data: check a model, build one from raw data, calibrate it and measure its uncertainty."
+    text: "Tools that work from data: check a model and build one from raw data."
   - key: "software"
-    title: "Software & web"
+    title: "Software"
     icon: "fa-laptop-code"
-    text: "Plugins, web apps and dashboards that make the models easier to set up and explore."
+    text: "Plugins and frameworks you install and run to set up, couple and calibrate models."
+  - key: "web"
+    title: "Web"
+    icon: "fa-globe"
+    text: "Dashboards and interactive labs that run in your browser, with nothing to install."
 
 # "Where each tool fits" strip. Each item can list tools (page names in this folder).
 workflow:
