@@ -71,3 +71,12 @@
   location: "Lubbock, Texas"
   image: "/images/hero/20260515_enhanced.png"
   description: "We welcomed new PhD student David Serrano!"
+
+# PLACEHOLDER upcoming event: edit title/date/location/description/image, or delete.
+# `upcoming: true` puts it in the pink left-hand dots and the "Coming Events" section.
+- title: "Upcoming Event (placeholder)"
+  date: "2027-01-15"
+  location: "Lubbock, Texas"
+  image: "/images/hero/20260515_enhanced.png"
+  description: "Replace with the real event details."
+  upcoming: true

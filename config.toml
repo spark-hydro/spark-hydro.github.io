@@ -9,7 +9,7 @@ defaultContentLanguageInSubdir = false
 [languages]
   [languages.en]
     contentDir = "content/en"
-    languageName = "English"
+    label = "English"
     weight = 1
     [languages.en.params]
       tagline = "integrated hydrological modeling. uncertainty quantification. data-driven analysis"
@@ -26,7 +26,7 @@ defaultContentLanguageInSubdir = false
       ]
   [languages.ko]
     contentDir = "content/ko"
-    languageName = "한국어"
+    label = "한국어"
     weight = 2
     [languages.ko.params]
       tagline = "통합수문모델링. 불확실성 정량화. 데이터 기반 분석. 수자원 관리. 지속가능한 수자원 시스템 개발"
@@ -42,7 +42,7 @@ defaultContentLanguageInSubdir = false
       ]
   # [languages.es]
   #   contentDir = "content/es"
-  #   languageName = "Español"
+  #   label = "Español"
   #   weight = 2
   #   [languages.es.params]
   #     tagline = "Ingeniero. Desarrollador de Software. Solucionador de problemas."
@@ -58,7 +58,7 @@ defaultContentLanguageInSubdir = false
   #     ]
   # [languages.fr]
   #   contentDir = "content/fr"
-  #   languageName = "Français"
+  #   label = "Français"
   #   weight = 3
   #   [languages.fr.params]
   #     tagline = "Ingénieur. Codeur. Résolveur de problèmes."

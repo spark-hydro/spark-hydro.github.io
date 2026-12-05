@@ -16,9 +16,20 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     dots.forEach((dot, i) => {
-      dot.classList.toggle('bg-white', i === index);
-      dot.classList.toggle('bg-white/50', i !== index);
+      const on = i === index;
+      if (dot.dataset.upcoming === 'true') {
+        dot.style.background = on ? '#ff2d95' : 'transparent';
+      } else {
+        dot.classList.toggle('bg-white', on);
+        dot.classList.toggle('bg-white/50', !on);
+      }
     });
+
+    const label = document.getElementById('upcomingLabel');
+    if (label) {
+      const isUp = slides[index].dataset.upcoming === 'true';
+      label.style.visibility = isUp ? 'visible' : 'hidden';
+    }
   }
 
   function nextSlide() {
@@ -209,15 +220,32 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="w-full lg:w-1/2 flex justify-center lg:justify-start mt-8 md:mt-0">
         <div class="relative w-full max-w-2xl" id="heroSlider">
           {{ $lang := .Site.Language.Lang }}
-          {{ $slides := index site.Data $lang "hero_slides" }}
+          {{ $slides := index hugo.Data $lang "hero_slides" }}
           {{ if not $slides }}
-            {{ $slides = index site.Data "en" "hero_slides" }}
+            {{ $slides = index hugo.Data "en" "hero_slides" }}
           {{ end }}
-          {{ $slides = sort $slides "date" "desc" }}
+          {{ $up := slice }}
+          {{ $past := slice }}
+          {{ range $slides }}
+            {{ if .upcoming }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}
+          {{ end }}
+          {{ $up = sort $up "date" "asc" }}
+          {{ $past = sort $past "date" "desc" }}
+          {{ $slides = append $past $up }}
+          {{ $hasUpcoming := gt (len $up) 0 }}
+
+          <!-- "Coming Event!" label: visible only while an upcoming slide is showing -->
+          <div style="height: 2rem; margin-bottom: 0.25rem;">
+            {{ if $hasUpcoming }}
+            <a id="upcomingLabel" href="#upcoming-events"
+               class="text-2xl font-semibold"
+               style="color: #ff2d95; text-decoration: underline; visibility: hidden;">Coming Event!</a>
+            {{ end }}
+          </div>
 
           <div class="relative overflow-hidden rounded-2xl shadow-2xl" style="height: 420px;">
             {{ range $index, $slide := $slides }}
-            <div class="hero-slide absolute inset-0" style="opacity: {{ if eq $index 0 }}1{{ else }}0{{ end }}; transition: opacity 1.2s ease-in-out;">
+            <div class="hero-slide absolute inset-0" data-upcoming="{{ if $slide.upcoming }}true{{ else }}false{{ end }}" style="opacity: {{ if eq $index 0 }}1{{ else }}0{{ end }}; transition: opacity 1.2s ease-in-out;">
               <img src="{{ $slide.image }}" class="absolute inset-0 w-full h-full object-cover" alt="{{ $slide.title }}">
               
               <div class="absolute inset-x-0 bottom-0 p-3 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));">
@@ -279,15 +307,23 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
             {{ end }}
           </div>
-          <div class="flex justify-center gap-3 mt-4 relative z-20">
-            {{ range $index, $slide := $slides }}
-            <button
-              type="button"
-              class="hero-dot block w-4 h-4 rounded-full border border-white {{ if eq $index 0 }}bg-white{{ else }}bg-white/50{{ end }} opacity-90"
-              data-slide="{{ $index }}"
-              aria-label="Go to slide {{ add $index 1 }}">
-            </button>
-            {{ end }}
+          <div class="flex justify-between items-center gap-3 mt-4 relative z-20">
+            <div class="flex gap-3">
+              {{ range $index, $slide := $slides }}{{ if $slide.upcoming }}
+              <button type="button" class="hero-dot block w-5 h-5 rounded-full"
+                data-slide="{{ $index }}" data-upcoming="true"
+                style="border: 2px solid #ff2d95; background: transparent;"
+                aria-label="Upcoming event: {{ $slide.title }}"></button>
+              {{ end }}{{ end }}
+            </div>
+            <div class="flex gap-3 justify-end flex-wrap">
+              {{ range $index, $slide := $slides }}{{ if not $slide.upcoming }}
+              <button type="button"
+                class="hero-dot block w-4 h-4 rounded-full border border-white bg-white/50 opacity-90"
+                data-slide="{{ $index }}" data-upcoming="false"
+                aria-label="Go to slide {{ add $index 1 }}"></button>
+              {{ end }}{{ end }}
+            </div>
           </div>
         </div>
       </div>

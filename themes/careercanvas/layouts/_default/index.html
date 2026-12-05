@@ -5,6 +5,8 @@
     {{ partial "hero.html" . }}
   {{ end }}
 
+  {{ partial "upcoming.html" . }}
+
   {{ if and $sections $sections.about }}
     {{ partial "about.html" . }}
   {{ end }}
