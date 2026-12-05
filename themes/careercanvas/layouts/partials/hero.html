@@ -18,10 +18,11 @@ document.addEventListener('DOMContentLoaded', function () {
     dots.forEach((dot, i) => {
       const on = i === index;
       if (dot.dataset.upcoming === 'true') {
-        dot.style.background = on ? '#ff2d95' : 'transparent';
+        dot.style.background = on ? '#ff2d95' : 'rgba(255,45,149,0.28)';
+        dot.style.boxShadow = on ? '0 0 10px 2px rgba(255,45,149,0.6)' : 'none';
       } else {
-        dot.classList.toggle('bg-white', on);
-        dot.classList.toggle('bg-white/50', !on);
+        dot.style.background = on ? '#6b7280' : 'rgba(255,255,255,0.7)';
+        dot.style.borderColor = '#6b7280';
       }
     });
 
@@ -32,17 +33,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  const PAST_MS = 4000;      // time each past-event slide stays
+  const UPCOMING_MS = 6000;  // upcoming-event slides stay longer
+
+  function delayFor(index) {
+    return slides[index].dataset.upcoming === 'true' ? UPCOMING_MS : PAST_MS;
+  }
+
   function nextSlide() {
-    const nextIndex = (currentIndex + 1) % slides.length;
-    showSlide(nextIndex);
+    showSlide((currentIndex + 1) % slides.length);
+    startAutoSlide();
   }
 
   function startAutoSlide() {
-    intervalId = setInterval(nextSlide, 4000);
+    clearTimeout(intervalId);
+    intervalId = setTimeout(nextSlide, delayFor(currentIndex));
   }
 
   function resetAutoSlide() {
-    clearInterval(intervalId);
     startAutoSlide();
   }
 
@@ -235,11 +243,18 @@ document.addEventListener('DOMContentLoaded', function () {
           {{ $hasUpcoming := gt (len $up) 0 }}
 
           <!-- "Coming Event!" label: visible only while an upcoming slide is showing -->
-          <div style="height: 2rem; margin-bottom: 0.25rem;">
+          <div style="height: 2.6rem; margin-bottom: 0.4rem;">
             {{ if $hasUpcoming }}
             <a id="upcomingLabel" href="#upcoming-events"
-               class="text-2xl font-semibold"
-               style="color: #ff2d95; text-decoration: underline; visibility: hidden;">Coming Event!</a>
+               style="visibility: hidden; position: relative; top: -0.2rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1.1rem; border-radius: 9999px; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.02em; color: #ff2d95; background: rgba(255,45,149,0.12); border: 1px solid rgba(255,45,149,0.55); backdrop-filter: blur(8px); text-decoration: none;">
+              <span class="upc-pulse" style="width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: #ff2d95;"></span>
+              Upcoming Event <span aria-hidden="true">&darr;</span>
+            </a>
+            <style>
+              @keyframes upcPulse { 0% { box-shadow: 0 0 0 0 rgba(255,45,149,0.7); } 100% { box-shadow: 0 0 0 8px rgba(255,45,149,0); } }
+              .upc-pulse { animation: upcPulse 1.6s ease-out infinite; }
+              @media (prefers-reduced-motion: reduce) { .upc-pulse { animation: none; } }
+            </style>
             {{ end }}
           </div>
 
@@ -312,14 +327,14 @@ document.addEventListener('DOMContentLoaded', function () {
               {{ range $index, $slide := $slides }}{{ if $slide.upcoming }}
               <button type="button" class="hero-dot block w-5 h-5 rounded-full"
                 data-slide="{{ $index }}" data-upcoming="true"
-                style="border: 2px solid #ff2d95; background: transparent;"
+                style="border: 2px solid #ff2d95; background: rgba(255,45,149,0.28); transition: background .3s, box-shadow .3s;"
                 aria-label="Upcoming event: {{ $slide.title }}"></button>
               {{ end }}{{ end }}
             </div>
             <div class="flex gap-3 justify-end flex-wrap">
               {{ range $index, $slide := $slides }}{{ if not $slide.upcoming }}
               <button type="button"
-                class="hero-dot block w-4 h-4 rounded-full border border-white bg-white/50 opacity-90"
+                class="hero-dot block w-4 h-4 rounded-full border" style="border-color:#6b7280; background: rgba(255,255,255,0.7);"
                 data-slide="{{ $index }}" data-upcoming="false"
                 aria-label="Go to slide {{ add $index 1 }}"></button>
               {{ end }}{{ end }}

@@ -8,7 +8,7 @@
 {{ if gt (len $up) 0 }}
 <section id="upcoming-events" style="scroll-margin-top: 5rem; padding: 4rem 1rem;">
   <div class="max-w-4xl mx-auto">
-    <h2 class="text-3xl font-semibold mb-8" style="color: #ff2d95;">Coming Events</h2>
+    <h2 class="text-3xl font-semibold mb-8" style="color: #ff2d95;">Upcoming Events</h2>
     {{ range $up }}
     <article style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; padding: 1.25rem; border-radius: 1rem; border: 2px solid #ff2d95; background: rgba(255,45,149,0.05);">
       {{ if .image }}<img src="{{ .image }}" alt="{{ .title }}" style="width: 16rem; max-width: 100%; border-radius: 0.75rem; object-fit: cover;">{{ end }}
