@@ -17,7 +17,7 @@
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16" aria-labelledby="mt-tools-title" data-mt-families>
     <h2 id="mt-tools-title" class="sr-only">Tools</h2>
 
-    <div class="grid gap-4 md:grid-cols-3">
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {{ range $i, $g := .Params.groups }}
       {{ $members := where $tools "Params.group" $g.key }}
       <button type="button" id="mt-tab-{{ $g.key }}" aria-controls="mt-panel-{{ $g.key }}"

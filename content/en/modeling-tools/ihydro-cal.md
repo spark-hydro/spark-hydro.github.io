@@ -6,7 +6,7 @@ draft: false
 
 status: "development"
 category: "Calibration"
-group: "data-driven"
+group: "software"
 icon: "fa-sliders"
 logo: "/images/tools/ihydro-cal.jpeg"
 tagline: "Calibrate integrated hydrological models and measure their uncertainty, from one editable parameter table."
