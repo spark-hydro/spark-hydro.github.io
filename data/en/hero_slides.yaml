@@ -1,16 +1,16 @@
-- title: "Fall 2025 RDA Project Meeting"
-  date: "2025-11-03"
-  location: "Lubbock, Texas"
-  image: "/images/hero/4276_v02.jpg"
-  description: "Water, Impact, and Sustainability Estimator (WISE) for Predicting and Adapting to Drought and Flood Risks in Crop Cultivation Under Climate Change"
-  read_more: "/team/"
+# - title: "Fall 2025 RDA Project Meeting"
+#   date: "2025-11-03"
+#   location: "Lubbock, Texas"
+#   image: "/images/hero/4276_v02.jpg"
+#   description: "Water, Impact, and Sustainability Estimator (WISE) for Predicting and Adapting to Drought and Flood Risks in Crop Cultivation Under Climate Change"
+#   read_more: "/team/"
 
-- title: "Korea University Visit"
-  date: "2026-01-21"
-  location: "Lubbock, Texas"
-  image: "/images/hero/20260121_v02.jpg"
-  description: "Meeting with Korea University students and faculty to discuss research collaborations and future projects"
-  # read_more: "/research/" 
+# - title: "Korea University Visit"
+#   date: "2026-01-21"
+#   location: "Lubbock, Texas"
+#   image: "/images/hero/20260121_v02.jpg"
+#   description: "Meeting with Korea University students and faculty to discuss research collaborations and future projects"
+#   # read_more: "/research/" 
 
 - title: "TxPWC Mid-Year Review Members Meeting"
   date: "2026-01-08"
@@ -72,11 +72,42 @@
   image: "/images/hero/20260515_enhanced.png"
   description: "We welcomed new PhD student David Serrano!"
 
+- title: "TxPWC Annual members Meeting"
+  date: "2026-08-11"
+  location: "Midland, Texas"
+  image: "/images/hero/20260811_101024.jpg"
+  description: "Texas Produced Water Consortium Annual Membership Conference"
+
+- title: "TxPWC Annual members Meeting"
+  date: "2026-08-11"
+  location: "Midland, Texas"
+  image: "/images/hero/20260811_102316.jpg"
+  description: "Texas Produced Water Consortium Annual Membership Conference"
+
+- title: "TxPWC Annual members Meeting"
+  date: "2026-08-11"
+  location: "Midland, Texas"
+  image: "/images/hero/20260811_150821.jpg"
+  description: "Texas Produced Water Consortium Annual Membership Conference"
+
 # PLACEHOLDER upcoming event: edit title/date/location/description/image, or delete.
 # `upcoming: true` puts it in the pink left-hand dots and the "Coming Events" section.
-- title: "Upcoming Event (placeholder)"
-  date: "2027-01-15"
+- title: "2027 TxPWC Mid-Year Review Members Meeting"
+  date: "2027-01-06 ~ 2027-01-07"
   location: "Lubbock, Texas"
-  image: "/images/hero/20260515_enhanced.png"
-  description: "Replace with the real event details."
+  image: "/images/hero/2027_txpwc.jpeg"
+  upcoming: true
+
+- title: "SWAT 2027 Conference"
+  date: "2027-01-04 - 2027-01-08"
+  location: "NIT Warangal, India"
+  image: "/images/hero/2027_SWAT_india_keynote.jpg"
+  description: "Keynote presentation"
+  upcoming: true
+
+- title: "SWAT 2027 Conference"
+  date: "2027-01-04 - 2027-01-08"
+  location: "NIT Warangal, India"
+  image: "/images/hero/2027_SWAT_india_workshop.png"
+  description: "Workshop on SWAT+gwflow"
   upcoming: true
