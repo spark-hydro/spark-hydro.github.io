@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seonggyu Park</title>
+<meta name="description" content="Spark: water, code and life.">
+<style>
+  /* Tokyo Night colors with neon accents */
+  :root { --bg:#1a1b26; --deep:#13141d; --panel:#1f2133; --line:#2f334d; --text:#c0caf5; --muted:#7f87b0;
+          --blue:#7aa2f7; --cyan:#00e5ff; --purple:#bb9af7; --pink:#ff2d95; --orange:#ff9e64;
+          --mono:"JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, "DejaVu Sans Mono", monospace; }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); scroll-behavior:smooth; scroll-padding-top:4.5rem; }
+  body { margin:0; text-transform:lowercase; color:var(--text); font:16px/1.7 var(--mono);
+         background:
+           radial-gradient(50rem 28rem at 80% -8%, rgba(255,45,149,.17), transparent 62%),
+           radial-gradient(48rem 28rem at 10% 12%, rgba(0,229,255,.12), transparent 62%),
+           var(--bg); background-attachment:fixed; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:20; background:repeating-linear-gradient(to bottom, rgba(255,255,255,.022) 0 1px, transparent 1px 4px); }
+  a { color:var(--cyan); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  a:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+
+  .top { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1.25rem;
+         background:rgba(19,20,29,.9); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); font-size:.85rem; }
+  button { text-transform:inherit; }
+  .top .home { color:var(--pink); font-weight:700; }
+  .top nav { display:flex; gap:1.1rem; flex-wrap:wrap; justify-content:center; }
+  .top nav a { color:var(--muted); }
+  .top nav a:hover { color:var(--text); }
+  .cv { background:var(--pink); color:#fff; font-weight:700; padding:.25rem .8rem; border-radius:.45rem; box-shadow:0 0 14px rgba(255,45,149,.55); }
+
+  main { max-width:50rem; margin:0 auto; padding:2.5rem 1.25rem 3rem; }
+  .hero { text-align:center; }
+  .banner { display:inline-block; text-align:left; margin:0 0 1.5rem; font:700 clamp(.6rem, 2.6vw, 1.05rem)/1.15 var(--mono);
+            color:var(--purple); text-shadow:0 0 10px rgba(187,154,247,.7), 3px 0 rgba(0,229,255,.35); }
+  .photo { display:block; width:10rem; height:10rem; margin:0 auto; border-radius:50%; object-fit:cover; object-position:top;
+           border:2px solid var(--cyan); box-shadow:0 0 0 6px var(--bg), 0 0 0 7px var(--pink), 0 0 34px rgba(0,229,255,.45); }
+  .me { position:relative; display:block; width:12rem; height:12rem; margin:0 auto; padding:0; border:2px solid var(--cyan); border-radius:50%; overflow:hidden; background:none; cursor:pointer;
+        box-shadow:0 0 0 6px var(--bg), 0 0 0 7px var(--pink), 0 0 34px rgba(0,229,255,.45); }
+  .me:focus-visible { outline:3px solid var(--orange); outline-offset:10px; }
+  .me svg, .me img { position:absolute; inset:0; width:100%; height:100%; }
+  .me img { object-fit:cover; object-position:top; opacity:0; transition:opacity .35s; }
+  .me:hover img, .me.show img { opacity:1; }
+  .hint { margin:1rem 0 0; font-size:.72rem; color:var(--muted); }
+  .bob { animation:bob 3.2s ease-in-out infinite; }
+  .mug { animation:bob 3.2s ease-in-out .5s infinite; }
+  @keyframes bob { 50% { transform:translateY(-4px); } }
+  .eyes { transform-origin:120px 101px; animation:wink 4.5s infinite; }
+  @keyframes wink { 0%, 93%, 100% { transform:scaleY(1); } 96% { transform:scaleY(.1); } }
+  .steam { fill:none; stroke:#00e5ff; stroke-width:3; stroke-linecap:round; opacity:0; animation:steam 2.4s ease-out infinite; }
+  .steam.late { animation-delay:1.2s; }
+  @keyframes steam { 0% { opacity:0; transform:translateY(8px); } 35% { opacity:.9; } 100% { opacity:0; transform:translateY(-14px); } }
+  .links { display:flex; justify-content:center; gap:.55rem; flex-wrap:wrap; margin:1.6rem 0 .8rem; }
+  .links a { font-size:.82rem; padding:.35rem .75rem; border:1px solid var(--line); border-radius:.5rem; background:var(--panel); color:var(--text); }
+  .links a:hover { border-color:var(--cyan); box-shadow:0 0 12px rgba(0,229,255,.5); text-decoration:none; }
+  h1 { margin:.2rem 0; font-size:2.1rem; color:#fff; text-shadow:0 0 14px rgba(0,229,255,.6); }
+  .tags { color:var(--blue); margin:.2rem 0; }
+  .place { color:var(--muted); margin:.1rem 0; font-size:.9rem; }
+  .now { display:inline-block; max-width:100%; text-align:left; margin-top:1.2rem; padding:.65rem 1.1rem; background:var(--deep); border:1px solid var(--line); border-radius:.65rem; font-size:.9rem; }
+  .now b { color:var(--pink); }
+  .caret { display:inline-block; width:.55em; height:1.05em; margin-left:2px; vertical-align:text-bottom; background:var(--pink); animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  .menu { list-style:none; max-width:24rem; margin:2.5rem auto 0; padding:0; }
+  .menu a { display:flex; justify-content:space-between; padding:.3rem .8rem; border-radius:.4rem; color:var(--text); }
+  .menu a:hover { background:var(--panel); text-decoration:none; }
+  .menu span { color:var(--muted); font-size:.85rem; }
+  .menu kbd { color:var(--orange); font:700 .9rem var(--mono); }
+
+  section { margin-top:3.5rem; }
+  h2 { margin:0 0 1rem; font-size:1.25rem; color:#fff; border-bottom:1px solid var(--line); padding-bottom:.45rem; }
+  h2::before { content:"## "; color:var(--pink); }
+  ul.plain { padding-left:1.2rem; margin:.5rem 0; }
+  ul.plain li::marker { content:"\25B8  "; color:var(--purple); }
+  .grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:.65rem; padding:1rem 1.15rem; }
+  .card:hover { border-color:var(--cyan); box-shadow:0 0 18px rgba(0,229,255,.22); }
+  .card h3 { margin:0 0 .35rem; font-size:1rem; }
+  .card p { margin:0; font-size:.85rem; color:var(--muted); }
+  .card.soon { border-style:dashed; } .card.soon:hover { box-shadow:none; border-color:var(--line); }
+  .lab { display:block; border:1px solid var(--pink); border-radius:.65rem; padding:1.1rem 1.3rem; background:rgba(255,45,149,.07); color:var(--text); }
+  .lab:hover { box-shadow:0 0 24px rgba(255,45,149,.45); text-decoration:none; }
+  .lab strong { color:var(--pink); }
+  .years { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.5rem; }
+  .years button { font:700 .9rem var(--mono); padding:.35rem 1rem; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:.5rem; cursor:pointer; }
+  .years button.current { border-color:var(--pink); box-shadow:0 0 14px rgba(255,45,149,.45); }
+  .js .year { display:none; } .js .year.current { display:block; }
+  .album + .album { margin-top:2.8rem; }
+  .album h3 { margin:0 0 .6rem; font-size:1.05rem; }
+  .album h3 span { color:var(--muted); font-weight:400; font-size:.8rem; margin-left:.4rem; }
+  .album > p { margin:0 0 .8rem; }
+  .slides figure { margin:0; animation:fade .5s; }
+  .slider.on figure { display:none; } .slider.on figure.current { display:block; }
+  .slides img, .slides video, .slides iframe { display:block; width:100%; aspect-ratio:3/2; object-fit:contain; background:var(--deep); border:1px solid var(--line); border-radius:.65rem; }
+  .slides img { cursor:zoom-in; }
+  .slides figcaption, .big p { margin:.6rem 0 0; text-align:center; color:var(--muted); font-size:.9rem; }
+  .controls { display:flex; justify-content:center; align-items:center; gap:1.2rem; margin-top:.8rem; }
+  .controls button { font:700 1.1rem var(--mono); width:2.8rem; height:2.4rem; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:.5rem; cursor:pointer; }
+  .controls button:hover { border-color:var(--pink); box-shadow:0 0 14px rgba(255,45,149,.45); }
+  .controls button:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+  .count { color:var(--muted); font-size:.85rem; min-width:3.5rem; text-align:center; }
+  .thumbs { display:grid; gap:.8rem; grid-template-columns:repeat(auto-fill, minmax(8rem, 1fr)); margin-top:1rem; }
+  .thumbs button { padding:0; border:2px solid var(--line); border-radius:.65rem; overflow:hidden; background:var(--deep); cursor:pointer; opacity:.6; }
+  .thumbs button:hover, .thumbs button:focus-visible { opacity:1; }
+  .thumbs button.current { opacity:1; border-color:var(--pink); box-shadow:0 0 14px rgba(255,45,149,.45); }
+  .thumbs button { position:relative; aspect-ratio:4/3; }
+  .thumbs img { display:block; width:100%; height:100%; object-fit:cover; }
+  .thumbs button.video::after { content:"\25B6"; position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:1.3rem; text-shadow:0 0 8px #000; }
+  @keyframes fade { from { opacity:0; } }
+  #code .years { margin:1.5rem 0 0; } #notes .years { margin-bottom:0; }
+  .note { margin-top:.8rem; background:var(--panel); border:1px solid var(--line); border-radius:.65rem; padding:.7rem 1.15rem; text-transform:none; }
+  .note[open] { border-color:var(--cyan); }
+  .note summary { cursor:pointer; font-weight:700; }
+  .note summary span { color:var(--muted); font-weight:400; font-size:.8rem; margin-left:.5rem; }
+  .note pre { overflow-x:auto; background:var(--deep); border:1px solid var(--line); border-radius:.5rem; padding:.8rem 1rem; font-size:.85rem; line-height:1.5; }
+  .note code { font-family:var(--mono); color:var(--cyan); }
+  .note pre code { color:var(--text); }
+  .codebox { position:relative; margin:1em 0; }
+  .codebox pre { margin:0; padding-top:2.3rem; }
+  .copy { position:absolute; top:.4rem; right:.4rem; display:flex; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:.4rem; padding:.35rem; cursor:pointer; }
+  .copy svg { width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .copy.done { color:var(--cyan); border-color:var(--cyan); }
+  .copy:hover, .copy:focus-visible { color:var(--cyan); border-color:var(--cyan); }
+  .note img { max-width:100%; }
+  .note blockquote { display:flow-root; margin:1rem 0; padding:.8rem 1.1rem; border-left:3px solid var(--pink); background:rgba(255,45,149,.07); border-radius:0 .5rem .5rem 0; }
+  .note blockquote img { float:left; width:6.5rem; margin:0 1rem .3rem 0; border:1px solid var(--cyan); border-radius:.5rem; }
+  .note blockquote p { margin:.2rem 0; }
+  .big { padding:.8rem; border:1px solid var(--pink); border-radius:.65rem; color:var(--text); background:var(--deep); max-width:min(95vw, 75rem); box-shadow:0 0 30px rgba(255,45,149,.4); }
+  .big img { display:block; margin:0 auto; max-width:100%; max-height:75vh; cursor:zoom-out; }
+  .big::backdrop { background:rgba(7,8,15,.85); backdrop-filter:blur(6px); }
+  .search { width:11rem; max-width:100%; font:.8rem var(--mono); color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:.45rem; padding:.3rem .6rem; }
+  .search:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 12px rgba(0,229,255,.45); }
+  #results { position:absolute; right:.75rem; top:calc(100% + .3rem); width:min(32rem, calc(100vw - 1.5rem)); max-height:70vh; overflow-y:auto; background:var(--deep); border:1px solid var(--cyan); border-radius:.65rem; padding:.4rem; box-shadow:0 0 24px rgba(0,229,255,.25); }
+  #results button { display:block; width:100%; text-align:left; font:.85rem/1.5 var(--mono); color:var(--text); background:none; border:0; border-radius:.45rem; padding:.45rem .6rem; cursor:pointer; }
+  #results button:hover, #results button:focus-visible { background:var(--panel); }
+  #results small { display:block; color:var(--muted); text-transform:none; }
+  #results p { margin:.4rem .6rem; color:var(--muted); font-size:.85rem; }
+  .tag { font:.75rem var(--mono); color:var(--purple); background:none; border:1px solid var(--line); border-radius:1rem; padding:.05rem .5rem; margin:0 .15rem; cursor:pointer; }
+  .tag:hover { border-color:var(--purple); }
+  .taglist { margin:.6rem 0; }
+  .note a { overflow-wrap:anywhere; }
+  @media (max-width:48rem) { .top { flex-wrap:wrap; } .search { width:100%; } }
+  footer { margin-top:3.5rem; text-align:center; color:var(--muted); font-size:.8rem; }
+  @media (max-width:36rem) { .top .home { display:none; } .top nav { gap:.7rem; font-size:.78rem; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="#top">~/spark</a>
+  <nav aria-label="Sections">
+    <a href="#about">about</a>
+    <a href="#code">code</a>
+    <a href="#notes">notes</a>
+    <a href="#photos">photos</a>
+    <a href="https://ihydrolab.github.io/">lab &nearr;</a>
+  </nav>
+  <input id="q" class="search" type="search" placeholder="search / #tag" aria-label="Search notes and photos" autocomplete="off">
+  <div id="results" role="region" aria-label="Search results" hidden></div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <pre class="banner" aria-hidden="true"> ____  ____   _    ____  _  __
+/ ___||  _ \ / \  |  _ \| |/ /
+\___ \| |_) / _ \ | |_) | ' /
+ ___) |  __/ ___ \|  _ &lt;| . \
+|____/|_| /_/   \_\_| \_\_|\_\</pre>
+    <button type="button" class="me" aria-label="Show photo of Seonggyu Park">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="118" fill="#1f2133"/>
+        <g class="bob">
+          <!-- hoodie: hood behind the head, body, collar, drawstrings, front pocket -->
+          <path d="M62 178c-4-34 20-52 58-52s62 18 58 52c-18 14-98 14-116 0z" fill="#4a4f78"/>
+          <path d="M30 240c2-46 28-68 62-76h56c34 8 60 30 62 76z" fill="#5b608f"/>
+          <path d="M104 140h32v34q-16 14-32 0z" fill="#d99f78"/>
+          <path d="M84 164c6 24 20 34 36 34s30-10 36-34c-8-4-14-5-18-6-2 14-8 22-18 22s-16-8-18-22c-4 1-10 2-18 6z" fill="#6c72a8"/>
+          <path d="M108 194q-4 18-3 34M132 194q4 18 3 34" stroke="#e8eaf0" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M105 228v6M135 228v6" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M70 240l10-26h80l10 26" fill="none" stroke="#474b74" stroke-width="3"/>
+          <!-- head -->
+          <ellipse cx="73" cy="104" rx="9" ry="13" fill="#e0a87f"/>
+          <ellipse cx="167" cy="104" rx="9" ry="13" fill="#e0a87f"/>
+          <path d="M74 92c0-34 20-52 46-52s46 18 46 52c0 42-22 68-46 68s-46-26-46-68z" fill="#ecb98f"/>
+          <!-- short hair: crew cut with gray -->
+          <path d="M74 94c-3-34 13-54 46-54s49 20 46 54c-3-17-7-27-13-32-18 2-46 1-62-4-9 7-14 18-17 36z" fill="#2f333f"/>
+          <g stroke="#b3b8c4" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M75 92q-3-14 1-27M79 87q-2-10 3-21M77 78q0-10 6-19M74 84q-1-6 0-11"/>
+            <path d="M165 92q3-14-1-27M161 87q2-10-3-21M163 78q0-10-6-19M166 84q1-6 0-11"/>
+            <path d="M88 55l4-4M96 52l3-4M100 59l3-3M106 49l3-3M112 55l3-4M115 45l3-2M121 52l2-4M126 46l3 3M130 56l3 3M136 49l3 3M141 57l3 3M148 54l3 4M108 61l3-3M122 61l2 3"/>
+          </g>
+          <!-- face -->
+          <path d="M89 88q11-6 22-1M129 87q11-5 22 1" stroke="#2a2420" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <g class="eyes" fill="#1d1a19"><ellipse cx="100" cy="101" rx="3.2" ry="3.4"/><ellipse cx="140" cy="101" rx="3.2" ry="3.4"/></g>
+          <!-- glasses -->
+          <g fill="rgba(0,229,255,.10)" stroke="#11131a" stroke-width="3.5">
+            <rect x="83" y="90" width="32" height="23" rx="8"/>
+            <rect x="125" y="90" width="32" height="23" rx="8"/>
+          </g>
+          <path d="M115 98q5-4 10 0M83 98l-11-3M157 98l11-3" stroke="#11131a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M89 95l8 0M131 95l8 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <path d="M119 103q-2 13-6 18 6 4 12 1" stroke="#b97a55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M99 130q21 8 42 0-6 18-21 18t-21-18z" fill="#7c3a34"/>
+          <path d="M103 132q17 5 34 0l-3 6q-14 4-28 0z" fill="#fff"/>
+        </g>
+        <!-- coffee mug with a water drop, and its steam -->
+        <g class="mug">
+         <g transform="translate(-12 -3)">
+          <path class="steam" d="M171 160q-8-10 0-18t0-18" />
+          <path class="steam late" d="M187 160q-8-10 0-18t0-18" />
+          <path d="M197 178h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#e8eaf0" stroke-width="6"/>
+          <rect x="160" y="168" width="38" height="46" rx="7" fill="#e8eaf0"/>
+          <path d="M179 178q9 12 9 17a9 9 0 0 1-18 0q0-5 9-17z" fill="#0a9dff"/>
+          <!-- hand gripping the handle: palm outside, fingers curled through, thumb on top -->
+          <g fill="#ecb98f" stroke="#c28a63" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M206 175q13 1 14 15t-7 20q-7 4-12-2l1-30z"/>
+            <rect x="196" y="181" width="19" height="8" rx="4"/>
+            <rect x="195" y="189" width="20" height="8" rx="4"/>
+            <rect x="196" y="197" width="18" height="8" rx="4"/>
+            <path d="M213 180q-3-11-15-10-6 2-3 7 8-1 11 5z"/>
+          </g>
+         </g>
+        </g>
+      </svg>
+      <img src="photo.jpg" alt="Seonggyu Park">
+    </button>
+    <p class="hint">hover or tap to see the real me</p>
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/spark-hydro">GitHub</a>
+      <a href="mailto:spark.hydro.ml@gmail.com">email</a>
+    </nav>
+    <h1>Seonggyu Park</h1>
+    <p class="tags">Water &middot; Code &middot; Coffee</p>
+    <div class="now">
+      <b>~$ Currently:</b>
+      <span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
+      <span class="sr">chasing water and writing code.</span>
+    </div>
+
+    <ul class="menu" aria-label="Keyboard menu">
+      <li><a href="#about" data-key="a">About <span>press <kbd>a</kbd></span></a></li>
+      <li><a href="#code" data-key="c">Code <span>press <kbd>c</kbd></span></a></li>
+      <li><a href="#notes" data-key="n">notes <span>press <kbd>n</kbd></span></a></li>
+      <li><a href="#photos" data-key="p">photos <span>press <kbd>p</kbd></span></a></li>
+      <li><a href="https://ihydrolab.github.io/" data-key="l">Lab &nearr; <span>press <kbd>l</kbd></span></a></li>
+    </ul>
+  </div>
+
+  <section id="about">
+    <h2>about</h2>
+    <p>hey, i'm spark. i like figuring out how water moves, and writing code to help me do it.</p>
+    <p>this is my little corner of the web for code, notes, pictures and whatever i'm curious about.</p>
+  </section>
+
+  <section id="code">
+    <h2>code</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://github.com/spark-hydro/QSWATMOD2-plugin">QSWATMOD2</a></h3><p>gets SWAT and MODFLOW talking to each other inside QGIS.</p></div>
+      <div class="card"><h3><a href="https://github.com/spark-hydro/APEXMOD-plugin">APEXMOD</a></h3><p>same idea, for APEX and MODFLOW.</p></div>
+      <div class="card"><h3><a href="https://github.com/spark-hydro/memdif3d">memdif3d</a></h3><p>watches stuff leak through a membrane into soil and rock, in 3D, fast.</p></div>
+    </div>
+    <p><a href="https://github.com/spark-hydro">more stuff on github &rarr;</a></p>
+    <!-- troubleshooting notes come from notes/code/*.md -->
+    <div class="byyear">
+    <div class="years"><button type="button" data-year="2026">2026</button></div>
+    <div class="year" data-year="2026">
+    <details class="note" id="2026-12-11-tools">
+      <summary>handy tools (linux, windows, pdf, video) <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#linux</button><button type="button" class="tag">#windows</button><button type="button" class="tag">#tools</button><button type="button" class="tag">#yt-dlp</button></p><p><strong>Manjaro package signature trouble</strong></p>
+<ul>
+<li>Delete Helmut's signatures from <code>/var/cache/pacman/pkg</code> and download the replacements again.</li>
+</ul>
+<p><strong>Windows: "Set time automatically" is on but grayed out</strong></p>
+<p>Sync by hand: Settings → Time &amp; language → Date &amp; time → Additional settings → <strong>Sync now</strong>. This often fixes the clock. Or from a terminal:</p>
+<pre><code class="language-bash">w32tm /resync
+</code></pre>
+<p><img alt="Windows date and time settings" src="images/notes/windows-time-settings.png" /></p>
+<p><strong>Scoop: install RStudio</strong> (add the <code>extras</code> bucket first)</p>
+<pre><code class="language-bash">scoop bucket add extras
+</code></pre>
+<p><strong>Copy PDF text without line numbers</strong> (<a href="https://barkley.com/2017/02/15/lose-lines-copying-testimony-without-pesky-line-numbers/">how to</a>)</p>
+<ol>
+<li>Click to the left of the text you need.</li>
+<li>Hold <code>Shift</code> + <code>Alt</code> and drag to select the block.</li>
+<li>Copy with <code>Ctrl+C</code> and paste with <code>Ctrl+V</code>.</li>
+</ol>
+<p><strong>Turn a web app into a desktop app (nativefier)</strong></p>
+<pre><code class="language-bash">conda install -c conda-forge nodejs
+npm install -g nativefier
+nativefier --name apex-viz https://share.streamlit.io/spark-brc/apex-viz/main/main.py --platform windows --icon icon2.ico
+</code></pre>
+<p><strong>youtube-dl / yt-dlp</strong> (needs ffmpeg or avconv)</p>
+<pre><code class="language-bash">youtube-dl -f 137+bestaudio --merge-output-format mkv [http_link]
+</code></pre>
+<p><strong>Obsidian</strong></p>
+<ul>
+<li><a href="https://github.com/Gru80/obsidian-regex-replace">Regex replace plugin</a></li>
+<li>Regex for empty lines: <code>[\n\r]+$</code></li>
+</ul></div>
+    </details>
+    <details class="note" id="2026-12-11-swat">
+      <summary>swat / swat-modflow errors <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#swat</button><button type="button" class="tag">#modflow</button><button type="button" class="tag">#fortran</button></p><p><strong>Floating errors (Fortran, SWAT and SMRT)</strong></p>
+<ul>
+<li>Change <code>NTROT</code> in <code>file.cio</code>.</li>
+</ul>
+<p><strong>Error about the simulation period</strong></p>
+<ul>
+<li><a href="https://groups.google.com/g/swat-modflow/c/glpwucKZ6Vw/m/EcfNyrtHAQAJ">Discussion on the SWAT-MODFLOW group</a></li>
+<li>What fixed it: change the last time step from 30 to 10 and delete the extra empty lines in the <code>HT.OC</code> file.</li>
+</ul>
+<p><strong>Floating overflow</strong></p>
+<ul>
+<li>Often caused by unrealistic calibration parameter values. <a href="https://groups.google.com/g/swatuser/c/C2lO48D6-dY/m/0w_aAzpZBgAJ">Discussion</a></li>
+</ul>
+<p><strong><code>unformatted I/O to unit open for formatted transfers, unit 51 ... watout.dat</code></strong></p>
+<p><strong><code>forrtl: error (72): floating overflow</code></strong></p>
+<ul>
+<li>There might be missing files.</li>
+</ul></div>
+    </details>
+    <details class="note" id="2026-12-11-python">
+      <summary>python, conda and jupyter <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#python</button><button type="button" class="tag">#conda</button><button type="button" class="tag">#jupyter</button><button type="button" class="tag">#geopandas</button></p><p><strong>Installing GeoPandas</strong> (<a href="https://anaconda.org/conda-forge/geopandas">conda-forge</a>, <a href="https://github.com/geopandas/geopandas/issues/989">issue 989</a>)</p>
+<pre><code class="language-bash">conda install -c conda-forge geopandas
+conda install -c conda-forge streamlit
+</code></pre>
+<p><strong><code>OSError: could not find or load spatialindex_c-64.dll</code></strong> (<a href="https://github.com/geopandas/geopandas/issues/1812">issue 1812</a>)</p>
+<ul>
+<li>If you installed <code>rtree</code> with pip, remove it first (<code>pip uninstall rtree</code>). It may conflict with the <code>libspatialindex</code> library.</li>
+</ul>
+<p><strong>Fiona problems</strong> (<a href="https://github.com/Toblerity/Fiona/issues/682">issue 682</a>, <a href="https://stackoverflow.com/questions/48493505/packagesnotfounderror-the-following-packages-are-not-available-from-current-cha">package not available</a>)</p>
+<pre><code class="language-bash">conda config --remove channels defaults
+conda create --name MY_ENV_NAME python=3.7 fiona jupyter  # and the other packages you need
+conda activate MY_ENV_NAME
+</code></pre>
+<p><strong><code>InvalidArchiveError</code> installing openssl</strong> (<a href="https://stackoverflow.com/questions/62006225/invalidarchiveerror-when-installing-openssl-1-1-1g-through-anaconda-4-7-12-on-wi">answer</a>)</p>
+<ul>
+<li>Delete <code>openssl-1.1.1g-he774522_0.tar.bz2</code>, then run <code>conda clean -a</code>.</li>
+</ul>
+<p><strong>Jupyter</strong></p>
+<ul>
+<li><a href="https://queirozf.com/entries/jupyter-kernels-how-to-add-change-remove">Add, change or remove kernels</a></li>
+<li>Add a folder to the import path:</li>
+</ul>
+<pre><code class="language-python">import sys
+sys.path.insert(0, 'D:/path/to/apexmf_pkgs')
+</code></pre>
+<p><strong>Other</strong></p>
+<ul>
+<li><a href="https://stackoverflow.com/questions/46733052/read-hdf5-file-into-numpy-array">Read an HDF5 file into a NumPy array</a></li>
+<li><a href="https://stackoverflow.com/questions/65031033/pyqt-equal-length-strings-with-whitespaces-have-different-display-length">PyQt: strings of equal length with spaces display at different widths</a></li>
+<li>Build and upload a Python package:</li>
+</ul>
+<pre><code class="language-bash">python setup.py sdist bdist_wheel
+twine upload --skip-existing dist/*
+</code></pre></div>
+    </details>
+    <details class="note" id="2026-12-11-modflow-solver">
+      <summary>modflow solver and mass balance checks <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#modflow</button><button type="button" class="tag">#solver</button></p><p><strong>Check every time step</strong></p>
+<p>With MF-2005 or MF-CFP, add <code>PRINT BUDGET</code> in the OC package for every time step. Otherwise mass balance errors are only checked at the last time step of each stress period, or when the solver fails to converge. A large <code>HCLOSE</code> or <code>RCLOSE</code> can "converge" with a bad mass error.</p>
+<p><strong>Closure criteria differ between solvers</strong></p>
+<p><code>HCLOSE</code> (head) and <code>RCLOSE</code> (residual) mean roughly the same thing everywhere, but the details differ. For <code>RCLOSE</code>, PCG uses the largest error (L-infinity norm) while NWT uses the L2 norm, which is less strict.</p>
+<p><strong>Stop on mass error</strong></p>
+<p>Base MODFLOW has the <code>STOPERROR</code> option with a percent threshold. With <code>STOPERROR 5.0</code>, a run that fails to converge is not stopped if its mass error is under 5%.</p>
+<p><strong>MODFLOW-OWHM</strong></p>
+<p><a href="https://code.usgs.gov/modflow/mf-owhm">MF-OWHM</a> (<a href="https://pubs.usgs.gov/tm/06/a60/tm6A60.pdf">version 2 report</a>) includes MF-2005 and MF-CFP, and:</p>
+<ul>
+<li>checks mass errors at every time step, with a warning above 5%</li>
+<li>supports <code>STOPERROR</code>, plus <code>NO_FAILED_CONVERGENCE_STOP</code> (BAS option) so it never stops on failed convergence</li>
+<li>adds a relative volume error criterion (residual divided by cell volume), default <code>0.025</code>, changed with <code>MAX_RELATIVE_VOLUME_ERROR</code>; values above 1 effectively turn it off</li>
+<li>lists its options in the <a href="https://code.usgs.gov/modflow/mf-owhm/-/tree/main/doc/Option_Block_Cheatsheets">option block cheat sheets</a></li>
+<li>has <a href="https://code.usgs.gov/modflow/mf-owhm/-/blob/main/doc/Notepadpp_Syntax_Highlighting/Notepadpp_Syntax_Install.md">Notepad++ syntax highlighting</a> for input files</li>
+</ul></div>
+    </details>
+    <details class="note" id="2026-12-11-fortran">
+      <summary>fortran (intel compiler) <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#fortran</button><button type="button" class="tag">#intel</button></p><ul>
+<li><a href="https://community.intel.com/t5/Intel-Fortran-Compiler/allocatable-automatic-stack-heap/m-p/1229091#M152713">Stack overflow: allocatable, automatic, stack and heap</a></li>
+<li><a href="https://community.intel.com/t5/Intel-Fortran-Compiler/how-to-include-graphic-library-in-Intel-quot-Use-IFQWIN-quot/td-p/897689">Including the graphics library with <code>USE IFQWIN</code></a></li>
+<li><a href="https://community.intel.com/t5/Intel-Fortran-Compiler/the-procedure-entry-point-for-stop-core-quiet-could-not-be/m-p/1265252">DLL error: procedure entry point <code>for_stop_core_quiet</code> could not be located</a></li>
+</ul></div>
+    </details>
+    <details class="note" id="2026-12-11-arcgis">
+      <summary>arcgis <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#arcgis</button><button type="button" class="tag">#gis</button></p><ul>
+<li><a href="https://community.esri.com/t5/arcgis-enterprise-questions/arcmap-10-4-crashing-when-adding-basemaps/td-p/549925">ArcMap 10.7 crashes when adding basemaps</a></li>
+<li><a href="https://gis.stackexchange.com/questions/272983/error-999999-with-topo-to-raster">Error 999999 with Topo to Raster</a></li>
+<li><a href="https://www.youtube.com/watch?v=X48LqvHrx_c">How to clip a Landsat image</a></li>
+<li><a href="https://gis.stackexchange.com/questions/133791/converting-multipoint-geometry-to-one-single-point-using-arcgis-desktop">Convert multipoint geometry to one single point</a></li>
+</ul></div>
+    </details>
+    <details class="note" id="2026-12-11-apex">
+      <summary>apex / apex-modflow errors <span>2026-12-11</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#apex</button><button type="button" class="tag">#modflow</button><button type="button" class="tag">#fortran</button></p><p><strong><code>PSOCOM.DAT</code> is getting huge</strong></p>
+<ul>
+<li>Control the output with the MODFLOW <code>*.oc</code> file.</li>
+</ul>
+<p><strong>Floating divide by zero</strong></p>
+<ul>
+<li>Floating-point exception handling is the key. In Visual Studio, change the settings like this:</li>
+</ul>
+<p><img alt="Visual Studio Fortran floating point settings" src="images/notes/fortran-floating-point.png" /></p></div>
+    </details>
+    <details class="note" id="2026-12-10-hugo-site-data">
+      <summary>hugo: can&#x27;t evaluate field Data <span>2026-12-10</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#hugo</button><button type="button" class="tag">#website</button></p><p><strong>what happened:</strong> after moving to Hugo 0.171, the site stopped building:</p>
+<pre><code>ERROR error building site: render: ... can't evaluate field Data ...
+</code></pre>
+<p><strong>why:</strong> newer Hugo no longer has <code>.Site.Data</code>, and the theme's templates still used it.</p>
+<p><strong>fix:</strong> find the old calls:</p>
+<pre><code class="language-bash">grep -rn &quot;Site.Data&quot; layouts themes
+</code></pre>
+<p>then change <code>.Site.Data</code> to <code>hugo.Data</code>. For example:</p>
+<pre><code>{{ range .Site.Data.en.hero_slides }}   &lt;!-- old --&gt;
+{{ range hugo.Data.en.hero_slides }}    &lt;!-- new --&gt;
+</code></pre>
+<p>also use the same Hugo version in your GitHub Actions workflow as on your computer, so it doesn't break only after you push.</p>
+<p><strong>related warning:</strong> <code>languages.en.languageName was deprecated</code>. rename <code>languageName</code> to <code>label</code> in the config.</p></div>
+    </details>
+    </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>notes</h2>
+    <div class="byyear">
+    <div class="years"><button type="button" data-year="2026">2026</button></div>
+    <div class="year" data-year="2026">
+    <details class="note" id="2026-12-10-looking-back-to-look-forward">
+      <summary>looking back to look forward: what happens if we don&#x27;t manage water levels? <span>2026-12-10</span></summary>
+      <div><p class="taglist"><button type="button" class="tag">#groundwater</button><button type="button" class="tag">#water</button></p><blockquote>
+<p><img alt="portrait of Benjamin Franklin by Joseph Duplessis, 1778" src="images/franklin.jpg" /></p>
+<p>"When the well's dry, we know the worth of water."</p>
+<p>Benjamin Franklin, <em>Poor Richard's Almanack</em>, 1746</p>
+</blockquote>
+<p>Groundwater is easy to ignore because we can't see it. A river running low is obvious. An aquifer running low is just a number in a well, until the day the pump starts sucking air.</p>
+<h2>looking back</h2>
+<p>Water level records are like a diary. Each measurement says little, but decades of them show the habit: how much we took, how much came back, and how dry years and wet years changed the balance. When the line keeps going down through the wet years too, that's the warning.</p>
+<h2>looking forward</h2>
+<p>If nothing changes, here is what tends to follow:</p>
+<ul>
+<li><strong>Wells run dry.</strong> People drill deeper or give up on them.</li>
+<li><strong>Pumping costs more.</strong> Lifting water from deeper takes more energy.</li>
+<li><strong>Streams and wetlands shrink,</strong> because many of them are fed by groundwater.</li>
+<li><strong>Water quality can get worse,</strong> for example when salty water moves into a pumped aquifer.</li>
+<li><strong>Land can sink,</strong> and much of that sinking is permanent.</li>
+<li><strong>We lose our drought cushion,</strong> right when we need it most.</li>
+</ul>
+<h2>so what do we do?</h2>
+<ul>
+<li><strong>Measure.</strong> Keep monitoring wells going, even in boring years.</li>
+<li><strong>Model.</strong> Test "what if" cases before they happen, and say how sure we are.</li>
+<li><strong>Decide together.</strong> A pumping plan only works if the people pumping help make it.</li>
+</ul>
+<p>Managing water levels doesn't mean never using groundwater. It means knowing how fast we're spending it, and choosing that on purpose.</p>
+<p><em>More reading:</em> <a href="https://www.usgs.gov/water-science-school/science/groundwater-decline-and-depletion">USGS on groundwater decline</a> · <a href="https://waterinthewest.stanford.edu/groundwater/overdraft">Stanford on overdraft</a></p></div>
+    </details>
+    </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2>photos</h2>
+    <!-- one folder per event in photos/, see README.md -->
+    <div class="byyear">
+    <div class="years"><button type="button" data-year="2026">2026</button></div>
+    <div class="year" data-year="2026">
+      <div class="album">
+        <h3>swat conference, greece <span>june 2026</span></h3><p>greece, summer 2026. swat conference by the sea.</p>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-06-swat-greece/20260613_142453.jpg" alt="first plates" loading="lazy"><figcaption>first plates <button type="button" class="tag">#food</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260614_183306.jpg" alt="by the white tower" loading="lazy"><figcaption>by the white tower <button type="button" class="tag">#friends</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260614_185244.jpg" alt="seafood and cold drinks" loading="lazy"><figcaption>seafood and cold drinks <button type="button" class="tag">#food</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260615_141550.jpg" alt="code on the big screen" loading="lazy"><figcaption>code on the big screen <button type="button" class="tag">#conference</button> <button type="button" class="tag">#code</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260615_202508.jpg" alt="sunset hangout" loading="lazy"><figcaption>sunset hangout <button type="button" class="tag">#friends</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260616_052550.jpg" alt="view from the room" loading="lazy"><figcaption>view from the room <button type="button" class="tag">#greece</button> <button type="button" class="tag">#city</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260616_052554.jpg" alt="the city at dusk" loading="lazy"><figcaption>the city at dusk <button type="button" class="tag">#greece</button> <button type="button" class="tag">#city</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260616_221426.jpg" alt="ships lit up at night" loading="lazy"><figcaption>ships lit up at night <button type="button" class="tag">#night</button> <button type="button" class="tag">#water</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260617_092915.jpg" alt="a full house for the talks" loading="lazy"><figcaption>a full house for the talks <button type="button" class="tag">#conference</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260617_230437.jpg" alt="crescent moon" loading="lazy"><figcaption>crescent moon <button type="button" class="tag">#night</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260617_230504.jpg" alt="night walk on the waterfront" loading="lazy"><figcaption>night walk on the waterfront <button type="button" class="tag">#night</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260617_230512.jpg" alt="moon over the harbor" loading="lazy"><figcaption>moon over the harbor <button type="button" class="tag">#night</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260618_182324.jpg" alt="the white tower, between buildings" loading="lazy"><figcaption>the white tower, between buildings <button type="button" class="tag">#greece</button> <button type="button" class="tag">#city</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260618_182708%201.jpg" alt="one last look at the tower" loading="lazy"><figcaption>one last look at the tower <button type="button" class="tag">#greece</button> <button type="button" class="tag">#city</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260618_190353.jpg" alt="hanging out by the sea" loading="lazy"><figcaption>hanging out by the sea <button type="button" class="tag">#friends</button> <button type="button" class="tag">#water</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          <figure><img src="photos/2026-06-swat-greece/20260618_193008.jpg" alt="evening get-together by the water" loading="lazy"><figcaption>evening get-together by the water <button type="button" class="tag">#friends</button> <button type="button" class="tag">#water</button> <button type="button" class="tag">#greece</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260613_142453.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260614_183306.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260614_185244.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260615_141550.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260615_202508.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260616_052550.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260616_052554.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260616_221426.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260617_092915.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260617_230437.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260617_230504.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260617_230512.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260618_182324.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260618_182708%201.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260618_190353.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-swat-greece/thumbs/20260618_193008.jpg.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="album">
+        <h3>ucowr, san antonio <span>june 2026</span></h3>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-06-UCOWR-SanAntonio/20260607_161152.jpg" alt="burger and fries" loading="lazy"><figcaption>burger and fries <button type="button" class="tag">#food</button> <button type="button" class="tag">#travel</button></figcaption></figure>
+          <figure><img src="photos/2026-06-UCOWR-SanAntonio/20260609_002949.jpg" alt="river walk at night" loading="lazy"><figcaption>river walk at night <button type="button" class="tag">#night</button> <button type="button" class="tag">#water</button> <button type="button" class="tag">#travel</button></figcaption></figure>
+          <figure><img src="photos/2026-06-UCOWR-SanAntonio/20260609_003114.jpg" alt="lights on the water" loading="lazy"><figcaption>lights on the water <button type="button" class="tag">#night</button> <button type="button" class="tag">#water</button> <button type="button" class="tag">#travel</button></figcaption></figure>
+          <figure><img src="photos/2026-06-UCOWR-SanAntonio/20260610_194231.jpg" alt="ramen and baseball in the room" loading="lazy"><figcaption>ramen and baseball in the room <button type="button" class="tag">#food</button> <button type="button" class="tag">#travel</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-06-UCOWR-SanAntonio/thumbs/20260607_161152.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-UCOWR-SanAntonio/thumbs/20260609_002949.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-UCOWR-SanAntonio/thumbs/20260609_003114.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-06-UCOWR-SanAntonio/thumbs/20260610_194231.jpg.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="album">
+        <h3>may <span>may 2026</span></h3>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-05-moments/20260509_154645.jpg" alt="to infinity and beyond" loading="lazy"><figcaption>to infinity and beyond <button type="button" class="tag">#campus</button></figcaption></figure>
+          <figure><video src="photos/2026-05-moments/20260511_144042.mp4" controls playsinline preload="none" poster="photos/2026-05-moments/thumbs/20260511_144042.mp4.jpg"></video><figcaption>a little moment at the table</figcaption></figure>
+          <figure><img src="photos/2026-05-moments/20260514_122330.jpg" alt="whiteboard road map" loading="lazy"><figcaption>whiteboard road map <button type="button" class="tag">#office</button></figcaption></figure>
+          <figure><img src="photos/2026-05-moments/20260525_092103%280%29.jpg" alt="game day on the field" loading="lazy"><figcaption>game day on the field <button type="button" class="tag">#family</button></figcaption></figure>
+          <figure><img src="photos/2026-05-moments/20260528_123315.jpg" alt="cake!" loading="lazy"><figcaption>cake! <button type="button" class="tag">#food</button> <button type="button" class="tag">#campus</button></figcaption></figure>
+          <figure><img src="photos/2026-05-moments/20260529_133000.jpg" alt="gas prices that day" loading="lazy"><figcaption>gas prices that day</figcaption></figure>
+          <figure><img src="photos/2026-05-moments/20260605_161639.jpg" alt="the directory board" loading="lazy"><figcaption>the directory board <button type="button" class="tag">#campus</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260509_154645.jpg.jpg" alt="" loading="lazy"></button><button type="button" class="video"><img src="photos/2026-05-moments/thumbs/20260511_144042.mp4.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260514_122330.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260525_092103%280%29.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260528_123315.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260529_133000.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-05-moments/thumbs/20260605_161639.jpg.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="album">
+        <h3>march <span>march 2026</span></h3>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-03-moments/20260315_144826.jpg" alt="feet up in the backyard" loading="lazy"><figcaption>feet up in the backyard <button type="button" class="tag">#home</button></figcaption></figure>
+          <figure><img src="photos/2026-03-moments/20260320_123349.jpg" alt="ramen time" loading="lazy"><figcaption>ramen time <button type="button" class="tag">#food</button> <button type="button" class="tag">#office</button></figcaption></figure>
+          <figure><img src="photos/2026-03-moments/20260320_123359.jpg" alt="lunch at the desk" loading="lazy"><figcaption>lunch at the desk <button type="button" class="tag">#food</button> <button type="button" class="tag">#office</button></figcaption></figure>
+          <figure><img src="photos/2026-03-moments/20260320_123627.jpg" alt="ramen with a side of keyboard" loading="lazy"><figcaption>ramen with a side of keyboard <button type="button" class="tag">#food</button> <button type="button" class="tag">#office</button></figcaption></figure>
+          <figure><img src="photos/2026-03-moments/20260417_155104.jpg" alt="the big screen setup" loading="lazy"><figcaption>the big screen setup <button type="button" class="tag">#office</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-03-moments/thumbs/20260315_144826.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-03-moments/thumbs/20260320_123349.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-03-moments/thumbs/20260320_123359.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-03-moments/thumbs/20260320_123627.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-03-moments/thumbs/20260417_155104.jpg.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="album">
+        <h3>nephew visit <span>january 2026</span></h3>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-01-nephew-visit/20260103_123525.jpg" alt="burger time" loading="lazy"><figcaption>burger time <button type="button" class="tag">#food</button> <button type="button" class="tag">#family</button></figcaption></figure>
+          <figure><video src="photos/2026-01-nephew-visit/20260104_161014.mp4" controls playsinline preload="none" poster="photos/2026-01-nephew-visit/thumbs/20260104_161014.mp4.jpg"></video><figcaption>out in the driveway <button type="button" class="tag">#family</button></figcaption></figure>
+          <figure><img src="photos/2026-01-nephew-visit/20260112_175648.jpg" alt="cheers over a home-cooked dinner" loading="lazy"><figcaption>cheers over a home-cooked dinner <button type="button" class="tag">#food</button> <button type="button" class="tag">#family</button></figcaption></figure>
+          <figure><img src="photos/2026-01-nephew-visit/20260116_193156.jpg" alt="a night at the show" loading="lazy"><figcaption>a night at the show <button type="button" class="tag">#family</button> <button type="button" class="tag">#show</button></figcaption></figure>
+          <figure><img src="photos/2026-01-nephew-visit/20260124_190129.jpg" alt="fireplace, tv and blankets" loading="lazy"><figcaption>fireplace, tv and blankets <button type="button" class="tag">#family</button> <button type="button" class="tag">#home</button></figcaption></figure>
+          <figure><img src="photos/2026-01-nephew-visit/20260128_125604.jpg" alt="see you next time" loading="lazy"><figcaption>see you next time <button type="button" class="tag">#family</button> <button type="button" class="tag">#travel</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-01-nephew-visit/thumbs/20260103_123525.jpg.jpg" alt="" loading="lazy"></button><button type="button" class="video"><img src="photos/2026-01-nephew-visit/thumbs/20260104_161014.mp4.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-01-nephew-visit/thumbs/20260112_175648.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-01-nephew-visit/thumbs/20260116_193156.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-01-nephew-visit/thumbs/20260124_190129.jpg.jpg" alt="" loading="lazy"></button><button type="button" class=""><img src="photos/2026-01-nephew-visit/thumbs/20260128_125604.jpg.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+      <div class="album">
+        <h3>january <span>january 2026</span></h3>
+        <div class="slider">
+          <div class="slides">
+          <figure><img src="photos/2026-01-moments/20260105_095431.jpg" alt="blue sky and three flags" loading="lazy"><figcaption>blue sky and three flags <button type="button" class="tag">#campus</button></figcaption></figure>
+          <figure><video src="photos/2026-01-moments/20260209_174551.mp4" controls playsinline preload="none" poster="photos/2026-01-moments/thumbs/20260209_174551.mp4.jpg"></video><figcaption>a quiet afternoon outside <button type="button" class="tag">#campus</button></figcaption></figure>
+          </div>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous">&lt;</button>
+            <span class="count" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next">&gt;</button>
+          </div>
+          <div class="thumbs"><button type="button" class=""><img src="photos/2026-01-moments/thumbs/20260105_095431.jpg.jpg" alt="" loading="lazy"></button><button type="button" class="video"><img src="photos/2026-01-moments/thumbs/20260209_174551.mp4.jpg" alt="" loading="lazy"></button></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer>&copy; Seonggyu Park</footer>
+</main>
+
+<dialog class="big" aria-label="Photo. Press Escape to close.">
+  <img alt="">
+  <p></p>
+  <div class="controls">
+    <button type="button" data-step="-1" aria-label="Previous photo">&lt;</button>
+    <span class="count"></span>
+    <button type="button" data-step="1" aria-label="Next photo">&gt;</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // Lines typed after "~$ Currently:"
+  var phrases = [
+    'chasing water underground',
+    'writing code with coffee',
+    'arguing with model uncertainty'
+  ];
+  var el = document.getElementById('typed');
+  var p = 0, n = 0, deleting = false;
+  (function tick() {
+    var text = phrases[p];
+    n += deleting ? -1 : 1;
+    el.textContent = text.slice(0, n);
+    var wait = deleting ? 28 : 60;
+    if (!deleting && n === text.length) { deleting = true; wait = 1900; }
+    else if (deleting && n === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 350; }
+    setTimeout(tick, wait);
+  })();
+
+  // Tap or press Enter on the character to keep the photo showing
+  var me = document.querySelector('.me');
+  me.addEventListener('click', function () { me.classList.toggle('show'); });
+
+  // Photos: year buttons, then one slider per event (< > buttons, small pictures, arrow keys, swipe)
+  var big = document.querySelector('.big');
+  var active = null;  // the slider shown in the big view
+  var sliders = [].map.call(document.querySelectorAll('.slider'), function (el) {
+    var slides = el.querySelectorAll('figure');
+    var thumbs = el.querySelectorAll('.thumbs button');
+    var s = { at: 0, el: el };
+    s.stop = function () {  // stop any playing video
+      [].forEach.call(el.querySelectorAll('video'), function (v) { v.pause(); });
+      [].forEach.call(el.querySelectorAll('iframe'), function (f) { f.src = f.src; });
+    };
+    s.show = function (i) {
+      var next = (i + slides.length) % slides.length;
+      if (next !== s.at) s.stop();
+      s.at = next;
+      [].forEach.call(slides, function (f, k) { f.classList.toggle('current', k === s.at); });
+      [].forEach.call(thumbs, function (b, k) {
+        b.classList.toggle('current', k === s.at);
+        b.setAttribute('aria-label', 'Item ' + (k + 1));
+      });
+      el.querySelector('.count').textContent = (s.at + 1) + ' / ' + slides.length;
+    };
+    s.fill = function () {  // copy the current photo into the big view
+      var img = slides[s.at].querySelector('img');
+      if (!img) return false;
+      big.querySelector('img').src = img.getAttribute('src');
+      big.querySelector('img').alt = img.alt;
+      big.querySelector('p').textContent = slides[s.at].querySelector('figcaption').textContent;
+      big.querySelector('.count').textContent = (s.at + 1) + ' / ' + slides.length;
+      return true;
+    };
+    s.step = function (d) {  // in the big view, skip over videos
+      for (var n = 0; n < slides.length; n++) {
+        s.show(s.at + d);
+        if (s.fill()) return;
+      }
+    };
+    el.classList.add('on');
+    s.show(0);
+    [].forEach.call(thumbs, function (b, k) { b.addEventListener('click', function () { s.show(k); }); });
+    [].forEach.call(el.querySelectorAll('[data-step]'), function (b) {
+      b.addEventListener('click', function () { s.show(s.at + Number(b.dataset.step)); });
+    });
+    var startX = null;
+    el.addEventListener('touchstart', function (e) { startX = e.target.tagName === 'VIDEO' ? null : e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) s.show(s.at + (dx < 0 ? 1 : -1));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'VIDEO') return;
+      if (e.key === 'ArrowLeft') s.show(s.at - 1);
+      if (e.key === 'ArrowRight') s.show(s.at + 1);
+    });
+    el.querySelector('.slides').addEventListener('click', function (e) {
+      if (e.target.tagName === 'IMG' && big.showModal) { active = s; s.fill(); big.showModal(); }
+    });
+    return s;
+  });
+
+  [].forEach.call(big.querySelectorAll('[data-step]'), function (b) {
+    b.addEventListener('click', function () { active.step(Number(b.dataset.step)); });
+  });
+  big.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') active.step(-1);
+    if (e.key === 'ArrowRight') active.step(1);
+  });
+  big.addEventListener('click', function (e) {
+    if (e.target === big || e.target.tagName === 'IMG') big.close();
+  });
+
+  // Year buttons: code notes, notes and photos each have their own
+  [].forEach.call(document.querySelectorAll('.byyear'), function (group) {
+    var tabs = group.querySelectorAll('.years button');
+    var years = group.querySelectorAll('.year');
+    function pick(year) {
+      if (group.querySelector('.slider')) sliders.forEach(function (s) { s.stop(); });
+      [].forEach.call(tabs, function (b) {
+        b.classList.toggle('current', b.dataset.year === year);
+        b.setAttribute('aria-pressed', b.dataset.year === year);
+      });
+      [].forEach.call(years, function (y) { y.classList.toggle('current', y.dataset.year === year); });
+    }
+    document.documentElement.classList.add('js');
+    [].forEach.call(tabs, function (b) { b.addEventListener('click', function () { pick(b.dataset.year); }); });
+    pick(tabs[0].dataset.year);
+  });
+
+  // Search: words and #tags across code notes, notes, events and photo captions
+  var box = document.getElementById('q');
+  var panel = document.getElementById('results');
+  var index = [];
+  function tagsOf(el) { return [].map.call(el.querySelectorAll('.tag'), function (t) { return t.textContent; }); }
+  function add(kind, title, text, tags, target, open) {
+    text = text.replace(/\s+/g, ' ').trim();
+    index.push({ kind: kind, title: title, text: text, all: (title + ' ' + text + ' ' + tags.join(' ')).toLowerCase(),
+                 tags: tags, target: target, open: open });
+  }
+  [].forEach.call(document.querySelectorAll('details.note'), function (note) {
+    var summary = note.querySelector('summary');
+    add(note.closest('section').id === 'code' ? 'code' : 'note', summary.firstChild.textContent.trim(),
+        [].map.call(note.querySelectorAll('div > :not(.taglist)'), function (el) { return el.textContent; }).join(' '), tagsOf(note), note, function () { note.open = true; });
+  });
+  sliders.forEach(function (s) {
+    var album = s.el.closest('.album');
+    var name = album.querySelector('h3').firstChild.textContent.trim();
+    var intro = album.querySelector(':scope > p');
+    add('event', name, album.querySelector('h3').textContent + ' ' + (intro ? intro.textContent : ''), [], album, function () {});
+    [].forEach.call(s.el.querySelectorAll('figure'), function (f, k) {
+      var caption = f.querySelector('figcaption');
+      add('photo', name, caption.textContent, tagsOf(caption), s.el, function () { s.show(k); });
+    });
+  });
+
+  function go(item) {
+    var year = item.target.closest('.year');
+    if (year) year.closest('.byyear').querySelector('.years button[data-year="' + year.dataset.year + '"]').click();
+    item.open();
+    panel.hidden = true;
+    box.blur();
+    item.target.scrollIntoView();
+  }
+  function matches() {
+    var terms = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return null;
+    return index.filter(function (item) {
+      return terms.every(function (t) {
+        if (t.charAt(0) === '#') return item.tags.some(function (tag) { return tag.indexOf(t) === 0; });
+        return item.all.indexOf(t) !== -1;
+      });
+    });
+  }
+  function line(tag, text) { var e = document.createElement(tag); e.textContent = text; return e; }
+  function search() {
+    var found = matches();
+    panel.textContent = '';
+    panel.hidden = found === null;
+    if (found === null) return;
+    if (!found.length) panel.appendChild(line('p', 'nothing found'));
+    var word = box.value.toLowerCase().split(/\s+/)[0];
+    found.slice(0, 30).forEach(function (item) {
+      var b = line('button', item.kind + ' \u00b7 ' + item.title);
+      b.type = 'button';
+      var at = Math.max(0, item.text.toLowerCase().indexOf(word) - 30);
+      b.appendChild(line('small', (at ? '\u2026' : '') + item.text.slice(at, at + 90)));
+      b.addEventListener('click', function () { go(item); });
+      panel.appendChild(b);
+    });
+    if (found.length > 30) panel.appendChild(line('p', (found.length - 30) + ' more. add another word to narrow it down.'));
+  }
+  box.addEventListener('input', search);
+  box.addEventListener('focus', search);
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var found = matches(); if (found && found[0]) go(found[0]); }
+    if (e.key === 'Escape') { box.value = ''; panel.hidden = true; box.blur(); }
+  });
+  document.addEventListener('click', function (e) {
+    var tag = e.target.closest('.tag');
+    if (tag) {  // clicking a tag shows everything that has it
+      box.value = tag.textContent;
+      search();
+      box.focus();
+    } else if (e.target !== box && !panel.contains(e.target)) {
+      panel.hidden = true;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && e.target !== box && !big.open) { e.preventDefault(); box.focus(); }
+  });
+
+  // Copy button on every code block
+  var icon = function (shape) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + shape + '</svg>'; };
+  var copyIcon = icon('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>');
+  var checkIcon = icon('<path d="M4 12l5 5L20 6"/>');
+  [].forEach.call(document.querySelectorAll('.note pre'), function (pre) {
+    var wrap = document.createElement('div');
+    var button = document.createElement('button');
+    wrap.className = 'codebox';
+    button.type = 'button';
+    button.className = 'copy';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    wrap.appendChild(button);
+    function show(done, label) {  // the icon has no text, so the label names it
+      button.innerHTML = done ? checkIcon : copyIcon;
+      button.classList.toggle('done', done);
+      button.title = label;
+      button.setAttribute('aria-label', label);
+    }
+    function say(done, label) {
+      show(done, label);
+      setTimeout(function () { show(false, 'copy'); }, 1500);
+    }
+    show(false, 'copy');
+    function select() {  // if the browser won't copy, select the code so Ctrl+C works
+      getSelection().selectAllChildren(pre);
+      say(false, 'press ctrl+c');
+    }
+    button.addEventListener('click', function () {
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(pre.textContent.replace(/\n$/, '')).then(function () { say(true, 'copied!'); }, select);
+    });
+  });
+
+  // Links that leave this page open in a new tab (the menu's #section links stay here)
+  [].forEach.call(document.querySelectorAll('a[href^="http"]'), function (link) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
+
+  // Keyboard menu: press the letter shown in the menu
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || big.open || e.target.tagName === 'INPUT') return;
+    var link = document.querySelector('.menu a[data-key="' + e.key.toLowerCase() + '"]');
+    if (link) { link.click(); }
+  });
+})();
+</script>
+</body>
+</html>
